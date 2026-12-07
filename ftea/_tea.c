@@ -26219,7 +26219,6 @@ __Pyx_RefNannySetupContext("PyInit__tea", 0);
  * ftea_encrypt_native_endian = PyCapsule_New(<void*>tea_encrypt_native_endian, "ftea.ftea_encrypt_native_endian", NULL)
  * ftea_decrypt_native_endian = PyCapsule_New(<void*>tea_decrypt_native_endian, "ftea.ftea_decrypt_native_endian", NULL)             # <<<<<<<<<<<<<<
  * ftea_encrypt_len = PyCapsule_New(<void*>encrypt_qq_len, "ftea.ftea_encrypt_len", NULL)
- * 
 */
   __pyx_t_4 = PyCapsule_New(((void *)tea_decrypt_native_endian), __pyx_k_ftea_ftea_decrypt_native_endian, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 244, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
@@ -26230,7 +26229,6 @@ __Pyx_RefNannySetupContext("PyInit__tea", 0);
  * ftea_encrypt_native_endian = PyCapsule_New(<void*>tea_encrypt_native_endian, "ftea.ftea_encrypt_native_endian", NULL)
  * ftea_decrypt_native_endian = PyCapsule_New(<void*>tea_decrypt_native_endian, "ftea.ftea_decrypt_native_endian", NULL)
  * ftea_encrypt_len = PyCapsule_New(<void*>encrypt_qq_len, "ftea.ftea_encrypt_len", NULL)             # <<<<<<<<<<<<<<
- * 
 */
   __pyx_t_4 = PyCapsule_New(((void *)encrypt_qq_len), __pyx_k_ftea_ftea_encrypt_len, NULL); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 245, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);

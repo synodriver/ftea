@@ -2,6 +2,7 @@
 import os
 import re
 import sys
+import sysconfig
 from collections import defaultdict
 
 from Cython.Build import cythonize
@@ -44,11 +45,7 @@ if sys.byteorder != "little":
 if has_option("--TEA_NORAND"):
     macro_base.append(("TEA_NORAND", None))
 
-if (
-    sys.version_info > (3, 13, 0)
-    and hasattr(sys, "_is_gil_enabled")
-    and not sys._is_gil_enabled()
-):
+if sysconfig.get_config_var("Py_GIL_DISABLED"):
     print("build nogil")
     macro_base.append(
         ("Py_GIL_DISABLED", "1"),
@@ -115,8 +112,8 @@ def main():
         long_description=dis,
         author="synodriver",
         author_email="diguohuangjiajinweijun@gmail.com",
-        python_requires=">=3.6",
-        setup_requires=["Cython>=3.0.9"],
+        python_requires=">=3.10",
+        setup_requires=["Cython>=3.2.2"],
         license="BSD",
         classifiers=[
             "Development Status :: 4 - Beta",
@@ -125,12 +122,13 @@ def main():
             "Programming Language :: C",
             "Programming Language :: Cython",
             "Programming Language :: Python",
-            "Programming Language :: Python :: 3.8",
-            "Programming Language :: Python :: 3.9",
             "Programming Language :: Python :: 3.10",
             "Programming Language :: Python :: 3.11",
             "Programming Language :: Python :: 3.12",
             "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Programming Language :: Python :: Free Threading :: 3 - Stable",
             "Programming Language :: Python :: Implementation :: CPython",
         ],
         include_package_data=True,

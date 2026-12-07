@@ -1295,8 +1295,10 @@ static int __Pyx_init_tpflags_variables(void) {
 #define __PYX_HAVE__ftea___xtea
 #define __PYX_HAVE_API__ftea___xtea
 /* Early includes */
-#include <stdint.h>
 #include <string.h>
+#include <stdio.h>
+#include <limits.h>
+#include <stdint.h>
 #include "xtea.h"
 #include "pythread.h"
 
@@ -1522,6 +1524,7 @@ static const char * const __pyx_cfilenm = __FILE__;
 static const char* const __pyx_f[] = {
   "ftea/_xtea.pyx",
   "View.MemoryView",
+  "cpython/type.pxd",
 };
 /* #### Code section: utility_code_proto_before_types ### */
 /* Atomics.proto (used by UnpackUnboundCMethod) */
@@ -1782,8 +1785,8 @@ struct __pyx_MemviewEnum_obj;
 struct __pyx_memoryview_obj;
 struct __pyx_memoryviewslice_obj;
 
-/* "ftea/_xtea.pyx":18
- *     return xtea_declen(l)
+/* "ftea/_xtea.pyx":32
+ * 
  * 
  * @cython.freelist(8)             # <<<<<<<<<<<<<<
  * @cython.no_gc
@@ -1873,8 +1876,8 @@ struct __pyx_memoryviewslice_obj {
 
 
 
-/* "ftea/_xtea.pyx":18
- *     return xtea_declen(l)
+/* "ftea/_xtea.pyx":32
+ * 
  * 
  * @cython.freelist(8)             # <<<<<<<<<<<<<<
  * @cython.no_gc
@@ -1882,11 +1885,21 @@ struct __pyx_memoryviewslice_obj {
 */
 
 struct __pyx_vtabstruct_4ftea_5_xtea_XTEA {
+  int (*_encode)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, uint8_t *, __Pyx_memviewslice, int);
+  PyObject *(*encode)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
   int (*encode_into)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
+  int (*_decode_tail)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, uint8_t *);
+  void (*_finish_decode)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, int, uint8_t *, uint8_t *);
+  PyObject *(*decode)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
   int (*decode_into)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
 };
 static struct __pyx_vtabstruct_4ftea_5_xtea_XTEA *__pyx_vtabptr_4ftea_5_xtea_XTEA;
+static int __pyx_f_4ftea_5_xtea_4XTEA__encode(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, uint8_t *, __Pyx_memviewslice, int);
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_encode(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
 static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
+static int __pyx_f_4ftea_5_xtea_4XTEA__decode_tail(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, uint8_t *);
+static void __pyx_f_4ftea_5_xtea_4XTEA__finish_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, int, uint8_t *, uint8_t *);
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
 static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch);
 
 
@@ -2779,6 +2792,9 @@ static void __Pyx_RaiseUnboundLocalError(const char *varname);
 /* DivInt[long].proto */
 static CYTHON_INLINE long __Pyx_div_long(long, long, int b_is_constant);
 
+/* PyOverflowError_Check.proto */
+#define __Pyx_PyExc_OverflowError_Check(obj)  __Pyx_TypeCheck(obj, PyExc_OverflowError)
+
 /* CheckTypeForFreelists.proto */
 #if CYTHON_USE_FREELISTS
 #if CYTHON_USE_TYPE_SPECS
@@ -2884,6 +2900,25 @@ static int __Pyx_setup_reduce(PyObject* type_obj);
 int __Pyx_ApplySequenceOrMappingFlag(PyTypeObject *tp, int is_sequence);
 #else
 #define __Pyx_ApplySequenceOrMappingFlag(tp, is_sequence) (0)
+#endif
+
+/* TypeImport.proto */
+#ifndef __PYX_HAVE_RT_ImportType_proto_3_3_2
+#define __PYX_HAVE_RT_ImportType_proto_3_3_2
+#if defined (__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#include <stdalign.h>
+#endif
+#if (defined (__STDC_VERSION__) && __STDC_VERSION__ >= 201112L) || __cplusplus >= 201103L
+#define __PYX_GET_STRUCT_ALIGNMENT_3_3_2(s) alignof(s)
+#else
+#define __PYX_GET_STRUCT_ALIGNMENT_3_3_2(s) sizeof(void*)
+#endif
+enum __Pyx_ImportType_CheckSize_3_3_2 {
+   __Pyx_ImportType_CheckSize_Error_3_3_2 = 0,
+   __Pyx_ImportType_CheckSize_Warn_3_3_2 = 1,
+   __Pyx_ImportType_CheckSize_Ignore_3_3_2 = 2
+};
+static PyTypeObject *__Pyx_ImportType_3_3_2(PyObject* module, const char *module_name, const char *class_name, size_t size, size_t alignment, enum __Pyx_ImportType_CheckSize_3_3_2 check_size);
 #endif
 
 /* dict_setdefault.proto (used by FetchCommonType) */
@@ -3154,9 +3189,6 @@ __pyx_memoryview_copy_new_contig(const __Pyx_memviewslice *from_mvs,
                                  Py_ssize_t sizeof_dtype, int contig_flag,
                                  int dtype_is_object);
 
-/* CIntFromPy.proto */
-static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
-
 /* PyObjectVectorcallKwds.proto (used by PyObjectVectorcallMethodKwds) */
 #if CYTHON_VECTORCALL
 #define __Pyx_Object_VectorcallKwds PyObject_Vectorcall
@@ -3177,6 +3209,12 @@ static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *con
 /* CIntToPy.proto */
 static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
 
+/* CIntToPy.proto */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value);
+
+/* CIntFromPy.proto */
+static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
+
 /* PyObjectCallMethod1.proto (used by UpdateUnpickledDict) */
 static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethod1(PyObject* obj, PyObject* method_name, PyObject* arg);
 
@@ -3191,9 +3229,6 @@ static CYTHON_INLINE int __Pyx_CheckUnpickleChecksum(long checksum, long checksu
 
 /* CIntFromPy.proto */
 static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *);
-
-/* CIntToPy.proto */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value);
 
 /* CIntFromPy.proto */
 static CYTHON_INLINE char __Pyx_PyLong_As_char(PyObject *);
@@ -3301,7 +3336,12 @@ static PyObject *__pyx_memoryview__get_base(struct __pyx_memoryview_obj *__pyx_v
 static PyObject *__pyx_memoryviewslice_convert_item_to_object(struct __pyx_memoryviewslice_obj *__pyx_v_self, char *__pyx_v_itemp); /* proto*/
 static PyObject *__pyx_memoryviewslice_assign_item_from_object(struct __pyx_memoryviewslice_obj *__pyx_v_self, char *__pyx_v_itemp, PyObject *__pyx_v_value); /* proto*/
 static PyObject *__pyx_memoryviewslice__get_base(struct __pyx_memoryviewslice_obj *__pyx_v_self); /* proto*/
+static int __pyx_f_4ftea_5_xtea_4XTEA__encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, uint8_t *__pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, int __pyx_v_expected); /* proto*/
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch); /* proto*/
 static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch); /* proto*/
+static int __pyx_f_4ftea_5_xtea_4XTEA__decode_tail(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, uint8_t *__pyx_v_tail, uint8_t *__pyx_v_final_iv); /* proto*/
+static void __pyx_f_4ftea_5_xtea_4XTEA__finish_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, uint8_t *__pyx_v_outbuf, int __pyx_v_size, uint8_t *__pyx_v_tail, uint8_t *__pyx_v_final_iv); /* proto*/
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch); /* proto*/
 static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch); /* proto*/
 
 /* Module declarations from "cython.view" */
@@ -3310,11 +3350,23 @@ static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_decode_into(struct __pyx_obj
 
 /* Module declarations from "cython" */
 
-/* Module declarations from "cpython.mem" */
+/* Module declarations from "libc.string" */
+
+/* Module declarations from "libc.stdio" */
+
+/* Module declarations from "__builtin__" */
+
+/* Module declarations from "cpython.type" */
+
+/* Module declarations from "cpython" */
+
+/* Module declarations from "cpython.object" */
+
+/* Module declarations from "cpython.bytes" */
+
+/* Module declarations from "libc.limits" */
 
 /* Module declarations from "libc.stdint" */
-
-/* Module declarations from "libc.string" */
 
 /* Module declarations from "ftea.xtea" */
 
@@ -3327,8 +3379,9 @@ static PyObject *contiguous = 0;
 static PyObject *indirect_contiguous = 0;
 static int __pyx_memoryview_thread_locks_used;
 static PyThread_type_lock __pyx_memoryview_thread_locks[8];
-static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_enclen(int, int __pyx_skip_dispatch); /*proto*/
-static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_declen(int, int __pyx_skip_dispatch); /*proto*/
+static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_enclen(Py_ssize_t, int __pyx_skip_dispatch); /*proto*/
+static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_declen(Py_ssize_t, int __pyx_skip_dispatch); /*proto*/
+static CYTHON_INLINE void __pyx_f_4ftea_5_xtea_check_iv(__Pyx_memviewslice); /*proto*/
 static int __pyx_array_allocate_buffer(struct __pyx_array_obj *); /*proto*/
 static struct __pyx_array_obj *__pyx_array_new(PyObject *, Py_ssize_t, char *, char const *, char *); /*proto*/
 static PyObject *__pyx_memoryview_new(PyObject *, int, int, __Pyx_TypeInfo const *); /*proto*/
@@ -3382,6 +3435,7 @@ static PyObject *__pyx_builtin_Ellipsis;
 static PyObject *__pyx_builtin_id;
 /* #### Code section: string_decls ### */
 static const char __pyx_k_c[] = "c";
+static const char __pyx_k__5[] = "";
 static const char __pyx_k_name[] = "name";
 static const char __pyx_k_fortran[] = "fortran";
 static const char __pyx_k_Dimension_d_is_not_direct[] = "Dimension %d is not direct";
@@ -3438,13 +3492,15 @@ static void __pyx_memoryviewslice___pyx_pf_15View_dot_MemoryView_16_memoryviewsl
 static PyObject *__pyx_pf___pyx_memoryviewslice___reduce_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf___pyx_memoryviewslice_2__setstate_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static PyObject *__pyx_pf_15View_dot_MemoryView___pyx_unpickle_Enum(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v___pyx_type, long __pyx_v___pyx_checksum, PyObject *__pyx_v___pyx_state); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self, int __pyx_v_l); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_self, int __pyx_v_l); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self, Py_ssize_t __pyx_v_l); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_self, Py_ssize_t __pyx_v_l); /* proto */
 static int __pyx_pf_4ftea_5_xtea_4XTEA___cinit__(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_key); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_6__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self); /* proto */
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_8__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_6decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_8decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_10__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self); /* proto */
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_12__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static PyObject *__pyx_tp_new__initialisation_4ftea_5_xtea_XTEA(PyObject *o, 
 #if CYTHON_VECTORCALL_TPNEW
     PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames
@@ -3589,6 +3645,7 @@ namespace {
     PyObject *__pyx_empty_tuple;
     PyObject *__pyx_empty_bytes;
     PyObject *__pyx_empty_unicode;
+    PyTypeObject *__pyx_ptype_7cpython_4type_type;
     PyObject *__pyx_type_4ftea_5_xtea_XTEA;
     PyObject *__pyx_type___pyx_array;
     PyObject *__pyx_type___pyx_MemviewEnum;
@@ -3604,8 +3661,8 @@ namespace {
     __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_values;
     PyObject *__pyx_slice[1];
     PyObject *__pyx_tuple[2];
-    PyObject *__pyx_codeobj_tab[6];
-    PyObject *__pyx_string_tab[114];
+    PyObject *__pyx_codeobj_tab[8];
+    PyObject *__pyx_string_tab[131];
     PyObject *__pyx_number_tab[3];
 /* #### Code section: module_state_contents ### */
 /* PyFrozenDict.module_state_decls */
@@ -3677,103 +3734,120 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_kp_u_Invalid_mode_expected_c_or_fortr __pyx_string_tab[14]
 #define __pyx_kp_u_Invalid_shape_in_axis __pyx_string_tab[15]
 #define __pyx_kp_u_Note_that_Cython_is_deliberately __pyx_string_tab[16]
-#define __pyx_kp_u_add_note __pyx_string_tab[17]
-#define __pyx_kp_u_collections_abc __pyx_string_tab[18]
-#define __pyx_kp_u_disable __pyx_string_tab[19]
-#define __pyx_kp_u_enable __pyx_string_tab[20]
-#define __pyx_kp_u_ftea__xtea_pyx __pyx_string_tab[21]
-#define __pyx_kp_u_gc __pyx_string_tab[22]
-#define __pyx_kp_u_isenabled __pyx_string_tab[23]
-#define __pyx_kp_u_no_default___reduce___due_to_non __pyx_string_tab[24]
-#define __pyx_kp_u_unable_to_allocate_array_data __pyx_string_tab[25]
-#define __pyx_kp_u_unable_to_allocate_shape_and_str __pyx_string_tab[26]
-#define __pyx_n_u_ASCII __pyx_string_tab[27]
-#define __pyx_n_u_Ellipsis __pyx_string_tab[28]
-#define __pyx_n_u_Sequence __pyx_string_tab[29]
-#define __pyx_n_u_View_MemoryView __pyx_string_tab[30]
-#define __pyx_n_u_XTEA __pyx_string_tab[31]
-#define __pyx_n_u_XTEA___reduce_cython __pyx_string_tab[32]
-#define __pyx_n_u_XTEA___setstate_cython __pyx_string_tab[33]
-#define __pyx_n_u_XTEA_decode_into __pyx_string_tab[34]
-#define __pyx_n_u_XTEA_encode_into __pyx_string_tab[35]
-#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[36]
-#define __pyx_n_u_annotate __pyx_string_tab[37]
-#define __pyx_n_u_class __pyx_string_tab[38]
-#define __pyx_n_u_class_getitem __pyx_string_tab[39]
-#define __pyx_n_u_dict __pyx_string_tab[40]
-#define __pyx_n_u_func __pyx_string_tab[41]
-#define __pyx_n_u_getstate __pyx_string_tab[42]
-#define __pyx_n_u_import __pyx_string_tab[43]
-#define __pyx_n_u_main __pyx_string_tab[44]
-#define __pyx_n_u_module __pyx_string_tab[45]
-#define __pyx_n_u_name_2 __pyx_string_tab[46]
-#define __pyx_n_u_new __pyx_string_tab[47]
-#define __pyx_n_u_pyx_checksum __pyx_string_tab[48]
-#define __pyx_n_u_pyx_state __pyx_string_tab[49]
-#define __pyx_n_u_pyx_type __pyx_string_tab[50]
-#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[51]
-#define __pyx_n_u_pyx_vtable __pyx_string_tab[52]
-#define __pyx_n_u_qualname __pyx_string_tab[53]
-#define __pyx_n_u_reduce __pyx_string_tab[54]
-#define __pyx_n_u_reduce_cython __pyx_string_tab[55]
-#define __pyx_n_u_reduce_ex __pyx_string_tab[56]
-#define __pyx_n_u_set_name __pyx_string_tab[57]
-#define __pyx_n_u_setstate __pyx_string_tab[58]
-#define __pyx_n_u_setstate_cython __pyx_string_tab[59]
-#define __pyx_n_u_test __pyx_string_tab[60]
-#define __pyx_n_u_is_coroutine __pyx_string_tab[61]
-#define __pyx_n_u_abc __pyx_string_tab[62]
-#define __pyx_n_u_allocate_buffer __pyx_string_tab[63]
-#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[64]
-#define __pyx_n_u_base __pyx_string_tab[65]
-#define __pyx_n_u_c __pyx_string_tab[66]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[67]
-#define __pyx_n_u_count __pyx_string_tab[68]
-#define __pyx_n_u_data __pyx_string_tab[69]
-#define __pyx_n_u_declen __pyx_string_tab[70]
-#define __pyx_n_u_decode_into __pyx_string_tab[71]
-#define __pyx_n_u_dtype_is_object __pyx_string_tab[72]
-#define __pyx_n_u_enclen __pyx_string_tab[73]
-#define __pyx_n_u_encode __pyx_string_tab[74]
-#define __pyx_n_u_encode_into __pyx_string_tab[75]
-#define __pyx_n_u_enumerate __pyx_string_tab[76]
-#define __pyx_n_u_error __pyx_string_tab[77]
-#define __pyx_n_u_flags __pyx_string_tab[78]
-#define __pyx_n_u_format __pyx_string_tab[79]
-#define __pyx_n_u_fortran __pyx_string_tab[80]
-#define __pyx_n_u_ftea__xtea __pyx_string_tab[81]
-#define __pyx_n_u_id __pyx_string_tab[82]
-#define __pyx_n_u_index __pyx_string_tab[83]
-#define __pyx_n_u_items __pyx_string_tab[84]
-#define __pyx_n_u_itemsize __pyx_string_tab[85]
-#define __pyx_n_u_iv __pyx_string_tab[86]
-#define __pyx_n_u_key __pyx_string_tab[87]
-#define __pyx_n_u_l __pyx_string_tab[88]
-#define __pyx_n_u_memview __pyx_string_tab[89]
-#define __pyx_n_u_mode __pyx_string_tab[90]
-#define __pyx_n_u_name __pyx_string_tab[91]
-#define __pyx_n_u_ndim __pyx_string_tab[92]
-#define __pyx_n_u_obj __pyx_string_tab[93]
-#define __pyx_n_u_outbuf __pyx_string_tab[94]
-#define __pyx_n_u_pack __pyx_string_tab[95]
-#define __pyx_n_u_pop __pyx_string_tab[96]
-#define __pyx_n_u_register __pyx_string_tab[97]
-#define __pyx_n_u_self __pyx_string_tab[98]
-#define __pyx_n_u_setdefault __pyx_string_tab[99]
-#define __pyx_n_u_shape __pyx_string_tab[100]
-#define __pyx_n_u_size __pyx_string_tab[101]
-#define __pyx_n_u_start __pyx_string_tab[102]
-#define __pyx_n_u_step __pyx_string_tab[103]
-#define __pyx_n_u_stop __pyx_string_tab[104]
-#define __pyx_n_u_struct __pyx_string_tab[105]
-#define __pyx_n_u_unpack __pyx_string_tab[106]
-#define __pyx_n_u_update __pyx_string_tab[107]
-#define __pyx_n_u_values __pyx_string_tab[108]
-#define __pyx_n_u_x __pyx_string_tab[109]
-#define __pyx_n_b_O __pyx_string_tab[110]
-#define __pyx_kp_b_iso88591_Q __pyx_string_tab[111]
-#define __pyx_kp_b_iso88591_A_Qat7_1DPQQUUZZ_ddeeiijjllmmn_q __pyx_string_tab[112]
-#define __pyx_kp_b_iso88591_q_aq __pyx_string_tab[113]
+#define __pyx_kp_u_XTEA_decryption_failed __pyx_string_tab[17]
+#define __pyx_kp_u_XTEA_encryption_failed __pyx_string_tab[18]
+#define __pyx_kp_u_add_note __pyx_string_tab[19]
+#define __pyx_kp_u_ciphertext_length_exceeds_the_XT __pyx_string_tab[20]
+#define __pyx_kp_u_ciphertext_length_must_be_a_posi __pyx_string_tab[21]
+#define __pyx_kp_u_collections_abc __pyx_string_tab[22]
+#define __pyx_kp_u_disable __pyx_string_tab[23]
+#define __pyx_kp_u_enable __pyx_string_tab[24]
+#define __pyx_kp_u_ftea__xtea_pyx __pyx_string_tab[25]
+#define __pyx_kp_u_gc __pyx_string_tab[26]
+#define __pyx_kp_u_invalid_PKCS_7_padding __pyx_string_tab[27]
+#define __pyx_kp_u_isenabled __pyx_string_tab[28]
+#define __pyx_kp_u_iv_must_be_exactly_8_bytes __pyx_string_tab[29]
+#define __pyx_kp_u_key_must_be_exactly_16_bytes __pyx_string_tab[30]
+#define __pyx_kp_u_length_must_be_non_negative __pyx_string_tab[31]
+#define __pyx_kp_u_no_default___reduce___due_to_non __pyx_string_tab[32]
+#define __pyx_kp_u_output_buffer_is_too_small __pyx_string_tab[33]
+#define __pyx_kp_u_padded_length_exceeds_the_XTEA_C __pyx_string_tab[34]
+#define __pyx_kp_u_unable_to_allocate_array_data __pyx_string_tab[35]
+#define __pyx_kp_u_unable_to_allocate_shape_and_str __pyx_string_tab[36]
+#define __pyx_n_u_ASCII __pyx_string_tab[37]
+#define __pyx_n_u_Ellipsis __pyx_string_tab[38]
+#define __pyx_n_u_Sequence __pyx_string_tab[39]
+#define __pyx_n_u_View_MemoryView __pyx_string_tab[40]
+#define __pyx_n_u_XTEA __pyx_string_tab[41]
+#define __pyx_n_u_XTEA___reduce_cython __pyx_string_tab[42]
+#define __pyx_n_u_XTEA___setstate_cython __pyx_string_tab[43]
+#define __pyx_n_u_XTEA_decode __pyx_string_tab[44]
+#define __pyx_n_u_XTEA_decode_into __pyx_string_tab[45]
+#define __pyx_n_u_XTEA_encode __pyx_string_tab[46]
+#define __pyx_n_u_XTEA_encode_into __pyx_string_tab[47]
+#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[48]
+#define __pyx_n_u_annotate __pyx_string_tab[49]
+#define __pyx_n_u_class __pyx_string_tab[50]
+#define __pyx_n_u_class_getitem __pyx_string_tab[51]
+#define __pyx_n_u_dict __pyx_string_tab[52]
+#define __pyx_n_u_func __pyx_string_tab[53]
+#define __pyx_n_u_getstate __pyx_string_tab[54]
+#define __pyx_n_u_import __pyx_string_tab[55]
+#define __pyx_n_u_main __pyx_string_tab[56]
+#define __pyx_n_u_module __pyx_string_tab[57]
+#define __pyx_n_u_name_2 __pyx_string_tab[58]
+#define __pyx_n_u_new __pyx_string_tab[59]
+#define __pyx_n_u_pyx_checksum __pyx_string_tab[60]
+#define __pyx_n_u_pyx_state __pyx_string_tab[61]
+#define __pyx_n_u_pyx_type __pyx_string_tab[62]
+#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[63]
+#define __pyx_n_u_pyx_vtable __pyx_string_tab[64]
+#define __pyx_n_u_qualname __pyx_string_tab[65]
+#define __pyx_n_u_reduce __pyx_string_tab[66]
+#define __pyx_n_u_reduce_cython __pyx_string_tab[67]
+#define __pyx_n_u_reduce_ex __pyx_string_tab[68]
+#define __pyx_n_u_set_name __pyx_string_tab[69]
+#define __pyx_n_u_setstate __pyx_string_tab[70]
+#define __pyx_n_u_setstate_cython __pyx_string_tab[71]
+#define __pyx_n_u_test __pyx_string_tab[72]
+#define __pyx_n_u_is_coroutine __pyx_string_tab[73]
+#define __pyx_n_u_abc __pyx_string_tab[74]
+#define __pyx_n_u_allocate_buffer __pyx_string_tab[75]
+#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[76]
+#define __pyx_n_u_base __pyx_string_tab[77]
+#define __pyx_n_u_c __pyx_string_tab[78]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[79]
+#define __pyx_n_u_count __pyx_string_tab[80]
+#define __pyx_n_u_data __pyx_string_tab[81]
+#define __pyx_n_u_declen __pyx_string_tab[82]
+#define __pyx_n_u_decode __pyx_string_tab[83]
+#define __pyx_n_u_decode_into __pyx_string_tab[84]
+#define __pyx_n_u_dtype_is_object __pyx_string_tab[85]
+#define __pyx_n_u_enclen __pyx_string_tab[86]
+#define __pyx_n_u_encode __pyx_string_tab[87]
+#define __pyx_n_u_encode_into __pyx_string_tab[88]
+#define __pyx_n_u_enumerate __pyx_string_tab[89]
+#define __pyx_n_u_error __pyx_string_tab[90]
+#define __pyx_n_u_flags __pyx_string_tab[91]
+#define __pyx_n_u_format __pyx_string_tab[92]
+#define __pyx_n_u_fortran __pyx_string_tab[93]
+#define __pyx_n_u_ftea__xtea __pyx_string_tab[94]
+#define __pyx_n_u_id __pyx_string_tab[95]
+#define __pyx_n_u_index __pyx_string_tab[96]
+#define __pyx_n_u_items __pyx_string_tab[97]
+#define __pyx_n_u_itemsize __pyx_string_tab[98]
+#define __pyx_n_u_iv __pyx_string_tab[99]
+#define __pyx_n_u_key __pyx_string_tab[100]
+#define __pyx_n_u_l __pyx_string_tab[101]
+#define __pyx_n_u_memview __pyx_string_tab[102]
+#define __pyx_n_u_mode __pyx_string_tab[103]
+#define __pyx_n_u_name __pyx_string_tab[104]
+#define __pyx_n_u_ndim __pyx_string_tab[105]
+#define __pyx_n_u_obj __pyx_string_tab[106]
+#define __pyx_n_u_outbuf __pyx_string_tab[107]
+#define __pyx_n_u_pack __pyx_string_tab[108]
+#define __pyx_n_u_pop __pyx_string_tab[109]
+#define __pyx_n_u_register __pyx_string_tab[110]
+#define __pyx_n_u_self __pyx_string_tab[111]
+#define __pyx_n_u_setdefault __pyx_string_tab[112]
+#define __pyx_n_u_shape __pyx_string_tab[113]
+#define __pyx_n_u_size __pyx_string_tab[114]
+#define __pyx_n_u_start __pyx_string_tab[115]
+#define __pyx_n_u_step __pyx_string_tab[116]
+#define __pyx_n_u_stop __pyx_string_tab[117]
+#define __pyx_n_u_struct __pyx_string_tab[118]
+#define __pyx_n_u_unpack __pyx_string_tab[119]
+#define __pyx_n_u_update __pyx_string_tab[120]
+#define __pyx_n_u_values __pyx_string_tab[121]
+#define __pyx_n_u_x __pyx_string_tab[122]
+#define __pyx_n_b_O __pyx_string_tab[123]
+#define __pyx_kp_b_iso88591_Q __pyx_string_tab[124]
+#define __pyx_kp_b_iso88591_A_at6_6_q_2Q_AQ_t81F_6_d __pyx_string_tab[125]
+#define __pyx_kp_b_iso88591_A_at6_5QfA_HAV_7q_Q_q __pyx_string_tab[126]
+#define __pyx_kp_b_iso88591_A_M_F_A_6_q_2Q_AQ_1_6_O1F_e6_q_q __pyx_string_tab[127]
+#define __pyx_kp_b_iso88591_A_M_F_5QfA_O1F_k1B_1_q __pyx_string_tab[128]
+#define __pyx_kp_b_iso88591_a_r_1_j_r_1_m1A_auA __pyx_string_tab[129]
+#define __pyx_kp_b_iso88591_a_r_1_j_r_82Q_m1A_auA __pyx_string_tab[130]
 #define __pyx_int_0 __pyx_number_tab[0]
 #define __pyx_int_neg_1 __pyx_number_tab[1]
 #define __pyx_int_136983863 __pyx_number_tab[2]
@@ -3791,6 +3865,7 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   #if CYTHON_PEP489_MULTI_PHASE_INIT
   __Pyx_State_RemoveModule(NULL);
   #endif
+  Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_4type_type);
   Py_CLEAR(clear_module_state->__pyx_ptype_4ftea_5_xtea_XTEA);
   Py_CLEAR(clear_module_state->__pyx_type_4ftea_5_xtea_XTEA);
   Py_CLEAR(clear_module_state->__pyx_array_type);
@@ -3806,8 +3881,8 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_umethod_PyDict_Type_values.method);
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<6; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<114; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<8; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<131; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<3; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
@@ -3831,6 +3906,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_tuple);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_bytes);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_unicode);
+  Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_4type_type);
   Py_VISIT(traverse_module_state->__pyx_ptype_4ftea_5_xtea_XTEA);
   Py_VISIT(traverse_module_state->__pyx_type_4ftea_5_xtea_XTEA);
   Py_VISIT(traverse_module_state->__pyx_array_type);
@@ -3846,8 +3922,8 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   Py_VISIT(traverse_module_state->__pyx_umethod_PyDict_Type_values.method);
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<6; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<114; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<8; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<131; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<3; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
@@ -18037,9 +18113,9 @@ static PyObject *__pyx_unpickle_Enum__set_state(struct __pyx_MemviewEnum_obj *__
 /* "ftea/_xtea.pyx":12
  * 
  * 
- * cpdef inline int enclen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_enclen(l)
- * 
+ * cpdef inline int enclen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
 
 static PyObject *__pyx_pw_4ftea_5_xtea_1enclen(PyObject *__pyx_self, 
@@ -18049,33 +18125,130 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_enclen(int __pyx_v_l, CYTHON_UNUSED int __pyx_skip_dispatch) {
+static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_enclen(Py_ssize_t __pyx_v_l, CYTHON_UNUSED int __pyx_skip_dispatch) {
   int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  size_t __pyx_t_4;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("enclen", 0);
 
   /* "ftea/_xtea.pyx":13
  * 
- * cpdef inline int enclen(int l):
- *     return xtea_enclen(l)             # <<<<<<<<<<<<<<
+ * cpdef inline int enclen(Py_ssize_t l) except -1:
+ *     if l < 0:             # <<<<<<<<<<<<<<
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX - 8:
+*/
+  __pyx_t_1 = (__pyx_v_l < 0);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":14
+ * cpdef inline int enclen(Py_ssize_t l) except -1:
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")             # <<<<<<<<<<<<<<
+ *     if l > INT_MAX - 8:
+ *         raise OverflowError("padded length exceeds the XTEA C int limit")
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_length_must_be_non_negative};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 14, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 14, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":13
  * 
- * cpdef inline int declen(int l):
+ * cpdef inline int enclen(Py_ssize_t l) except -1:
+ *     if l < 0:             # <<<<<<<<<<<<<<
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX - 8:
+*/
+  }
+
+  /* "ftea/_xtea.pyx":15
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX - 8:             # <<<<<<<<<<<<<<
+ *         raise OverflowError("padded length exceeds the XTEA C int limit")
+ *     return xtea_enclen(<int>l)
+*/
+  __pyx_t_1 = (__pyx_v_l > (INT_MAX - 8));
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":16
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX - 8:
+ *         raise OverflowError("padded length exceeds the XTEA C int limit")             # <<<<<<<<<<<<<<
+ *     return xtea_enclen(<int>l)
+ * 
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_padded_length_exceeds_the_XTEA_C};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_OverflowError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 16, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 16, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":15
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX - 8:             # <<<<<<<<<<<<<<
+ *         raise OverflowError("padded length exceeds the XTEA C int limit")
+ *     return xtea_enclen(<int>l)
+*/
+  }
+
+  /* "ftea/_xtea.pyx":17
+ *     if l > INT_MAX - 8:
+ *         raise OverflowError("padded length exceeds the XTEA C int limit")
+ *     return xtea_enclen(<int>l)             # <<<<<<<<<<<<<<
+ * 
+ * cpdef inline int declen(Py_ssize_t l) except -1:
 */
   {
 
-    __pyx_r = xtea_enclen(__pyx_v_l);
+    __pyx_r = xtea_enclen(((int)__pyx_v_l));
   }
   goto __pyx_L0;
 
   /* "ftea/_xtea.pyx":12
  * 
  * 
- * cpdef inline int enclen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_enclen(l)
- * 
+ * cpdef inline int enclen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
 
   /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_AddTraceback("ftea._xtea.enclen", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
   __pyx_L0:;
 
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
@@ -18087,7 +18260,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_enclen, "enclen(int l) -> int");
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_enclen, "enclen(Py_ssize_t l) -> int");
 static PyMethodDef __pyx_mdef_4ftea_5_xtea_1enclen = {"enclen", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_1enclen, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_enclen};
 static PyObject *__pyx_pw_4ftea_5_xtea_1enclen(PyObject *__pyx_self, 
 #if CYTHON_VECTORCALL
@@ -18096,7 +18269,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ) {
-  int __pyx_v_l;
+  Py_ssize_t __pyx_v_l;
   #if !CYTHON_VECTORCALL
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   #endif
@@ -18140,7 +18313,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
       if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 12, __pyx_L3_error)
     }
-    __pyx_v_l = __Pyx_PyLong_As_int(values[0]); if (unlikely((__pyx_v_l == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 12, __pyx_L3_error)
+    __pyx_v_l = __Pyx_PyIndex_AsSsize_t(values[0]); if (unlikely((__pyx_v_l == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 12, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
@@ -18166,7 +18339,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self, int __pyx_v_l) {
+static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self, Py_ssize_t __pyx_v_l) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
@@ -18175,7 +18348,7 @@ static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("enclen", 0);
-  __pyx_t_1 = __pyx_f_4ftea_5_xtea_enclen(__pyx_v_l, 1); if (unlikely(__pyx_t_1 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 12, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_enclen(__pyx_v_l, 1); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 12, __pyx_L1_error)
   __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 12, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
 
@@ -18201,12 +18374,12 @@ static PyObject *__pyx_pf_4ftea_5_xtea_enclen(CYTHON_UNUSED PyObject *__pyx_self
   return __pyx_r;
 }
 
-/* "ftea/_xtea.pyx":15
- *     return xtea_enclen(l)
+/* "ftea/_xtea.pyx":19
+ *     return xtea_enclen(<int>l)
  * 
- * cpdef inline int declen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_declen(l)
- * 
+ * cpdef inline int declen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
 
 static PyObject *__pyx_pw_4ftea_5_xtea_3declen(PyObject *__pyx_self, 
@@ -18216,33 +18389,130 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_declen(int __pyx_v_l, CYTHON_UNUSED int __pyx_skip_dispatch) {
+static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_declen(Py_ssize_t __pyx_v_l, CYTHON_UNUSED int __pyx_skip_dispatch) {
   int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  size_t __pyx_t_4;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("declen", 0);
 
-  /* "ftea/_xtea.pyx":16
+  /* "ftea/_xtea.pyx":20
  * 
- * cpdef inline int declen(int l):
- *     return xtea_declen(l)             # <<<<<<<<<<<<<<
+ * cpdef inline int declen(Py_ssize_t l) except -1:
+ *     if l < 0:             # <<<<<<<<<<<<<<
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX:
+*/
+  __pyx_t_1 = (__pyx_v_l < 0);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":21
+ * cpdef inline int declen(Py_ssize_t l) except -1:
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")             # <<<<<<<<<<<<<<
+ *     if l > INT_MAX:
+ *         raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_length_must_be_non_negative};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 21, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":20
  * 
- * @cython.freelist(8)
+ * cpdef inline int declen(Py_ssize_t l) except -1:
+ *     if l < 0:             # <<<<<<<<<<<<<<
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX:
+*/
+  }
+
+  /* "ftea/_xtea.pyx":22
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX:             # <<<<<<<<<<<<<<
+ *         raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *     return xtea_declen(<int>l)
+*/
+  __pyx_t_1 = (__pyx_v_l > INT_MAX);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":23
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX:
+ *         raise OverflowError("ciphertext length exceeds the XTEA C int limit")             # <<<<<<<<<<<<<<
+ *     return xtea_declen(<int>l)
+ * 
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_ciphertext_length_exceeds_the_XT};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_OverflowError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 23, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 23, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":22
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
+ *     if l > INT_MAX:             # <<<<<<<<<<<<<<
+ *         raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *     return xtea_declen(<int>l)
+*/
+  }
+
+  /* "ftea/_xtea.pyx":24
+ *     if l > INT_MAX:
+ *         raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *     return xtea_declen(<int>l)             # <<<<<<<<<<<<<<
+ * 
+ * 
 */
   {
 
-    __pyx_r = xtea_declen(__pyx_v_l);
+    __pyx_r = xtea_declen(((int)__pyx_v_l));
   }
   goto __pyx_L0;
 
-  /* "ftea/_xtea.pyx":15
- *     return xtea_enclen(l)
+  /* "ftea/_xtea.pyx":19
+ *     return xtea_enclen(<int>l)
  * 
- * cpdef inline int declen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_declen(l)
- * 
+ * cpdef inline int declen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
 
   /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_AddTraceback("ftea._xtea.declen", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
   __pyx_L0:;
 
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
@@ -18254,7 +18524,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_2declen, "declen(int l) -> int");
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_2declen, "declen(Py_ssize_t l) -> int");
 static PyMethodDef __pyx_mdef_4ftea_5_xtea_3declen = {"declen", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_3declen, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_2declen};
 static PyObject *__pyx_pw_4ftea_5_xtea_3declen(PyObject *__pyx_self, 
 #if CYTHON_VECTORCALL
@@ -18263,7 +18533,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ) {
-  int __pyx_v_l;
+  Py_ssize_t __pyx_v_l;
   #if !CYTHON_VECTORCALL
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   #endif
@@ -18286,32 +18556,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_l,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 15, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 19, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 15, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 19, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "declen", 0) < (0)) __PYX_ERR(0, 15, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "declen", 0) < (0)) __PYX_ERR(0, 19, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("declen", 1, 1, 1, i); __PYX_ERR(0, 15, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("declen", 1, 1, 1, i); __PYX_ERR(0, 19, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 15, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 19, __pyx_L3_error)
     }
-    __pyx_v_l = __Pyx_PyLong_As_int(values[0]); if (unlikely((__pyx_v_l == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 15, __pyx_L3_error)
+    __pyx_v_l = __Pyx_PyIndex_AsSsize_t(values[0]); if (unlikely((__pyx_v_l == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 19, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("declen", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 15, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("declen", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 19, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -18333,7 +18603,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_self, int __pyx_v_l) {
+static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_self, Py_ssize_t __pyx_v_l) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
@@ -18342,8 +18612,8 @@ static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_sel
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("declen", 0);
-  __pyx_t_1 = __pyx_f_4ftea_5_xtea_declen(__pyx_v_l, 1); if (unlikely(__pyx_t_1 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 15, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 15, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_declen(__pyx_v_l, 1); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 19, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 19, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
 
   {
@@ -18368,12 +18638,91 @@ static PyObject *__pyx_pf_4ftea_5_xtea_2declen(CYTHON_UNUSED PyObject *__pyx_sel
   return __pyx_r;
 }
 
-/* "ftea/_xtea.pyx":23
+/* "ftea/_xtea.pyx":27
+ * 
+ * 
+ * cdef inline void check_iv(uint8_t[::1] iv) except *:             # <<<<<<<<<<<<<<
+ *     if iv.shape[0] != 8:
+ *         raise ValueError("iv must be exactly 8 bytes")
+*/
+
+static CYTHON_INLINE void __pyx_f_4ftea_5_xtea_check_iv(__Pyx_memviewslice __pyx_v_iv) {
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  size_t __pyx_t_4;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("check_iv", 0);
+
+  /* "ftea/_xtea.pyx":28
+ * 
+ * cdef inline void check_iv(uint8_t[::1] iv) except *:
+ *     if iv.shape[0] != 8:             # <<<<<<<<<<<<<<
+ *         raise ValueError("iv must be exactly 8 bytes")
+ * 
+*/
+  __pyx_t_1 = ((__pyx_v_iv.shape[0]) != 8);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":29
+ * cdef inline void check_iv(uint8_t[::1] iv) except *:
+ *     if iv.shape[0] != 8:
+ *         raise ValueError("iv must be exactly 8 bytes")             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_iv_must_be_exactly_8_bytes};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 29, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 29, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":28
+ * 
+ * cdef inline void check_iv(uint8_t[::1] iv) except *:
+ *     if iv.shape[0] != 8:             # <<<<<<<<<<<<<<
+ *         raise ValueError("iv must be exactly 8 bytes")
+ * 
+*/
+  }
+
+  /* "ftea/_xtea.pyx":27
+ * 
+ * 
+ * cdef inline void check_iv(uint8_t[::1] iv) except *:             # <<<<<<<<<<<<<<
+ *     if iv.shape[0] != 8:
+ *         raise ValueError("iv must be exactly 8 bytes")
+*/
+
+  /* function exit code */
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_AddTraceback("ftea._xtea.check_iv", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_L0:;
+
+  __Pyx_RefNannyFinishContext();
+}
+
+/* "ftea/_xtea.pyx":37
  * cdef class XTEA:
  *     cdef xtea_t _tea
  *     def __cinit__(self, const uint8_t[::1] key):             # <<<<<<<<<<<<<<
- *         assert key.shape[0] == 16
- *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
+ *         if key.shape[0] != 16:
+ *             raise ValueError("key must be exactly 16 bytes")
 */
 
 /* Python wrapper */
@@ -18414,32 +18763,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_key,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL_TPNEW(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 23, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 37, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL_TPNEW(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 23, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 37, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "__cinit__", 0) < (0)) __PYX_ERR(0, 23, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "__cinit__", 0) < (0)) __PYX_ERR(0, 37, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, i); __PYX_ERR(0, 23, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, i); __PYX_ERR(0, 37, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL_TPNEW(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 23, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 37, __pyx_L3_error)
     }
-    __pyx_v_key = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_key.memview)) __PYX_ERR(0, 23, __pyx_L3_error)
+    __pyx_v_key = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_key.memview)) __PYX_ERR(0, 37, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 23, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("__cinit__", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 37, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -18464,90 +18813,159 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 
 static int __pyx_pf_4ftea_5_xtea_4XTEA___cinit__(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_key) {
   int __pyx_r;
+  __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  Py_ssize_t __pyx_t_2;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  size_t __pyx_t_4;
+  Py_ssize_t __pyx_t_5;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("__cinit__", 0);
 
-  /* "ftea/_xtea.pyx":24
+  /* "ftea/_xtea.pyx":38
  *     cdef xtea_t _tea
  *     def __cinit__(self, const uint8_t[::1] key):
- *         assert key.shape[0] == 16             # <<<<<<<<<<<<<<
+ *         if key.shape[0] != 16:             # <<<<<<<<<<<<<<
+ *             raise ValueError("key must be exactly 16 bytes")
+ *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
+*/
+  __pyx_t_1 = ((__pyx_v_key.shape[0]) != 16);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":39
+ *     def __cinit__(self, const uint8_t[::1] key):
+ *         if key.shape[0] != 16:
+ *             raise ValueError("key must be exactly 16 bytes")             # <<<<<<<<<<<<<<
  *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
  * 
 */
-  #ifndef CYTHON_WITHOUT_ASSERTIONS
-  if (unlikely(__pyx_assertions_enabled())) {
-    __pyx_t_1 = ((__pyx_v_key.shape[0]) == 16);
-
-    if (unlikely(!__pyx_t_1)) {
-      __Pyx_Raise(((PyObject *)(((PyTypeObject*)PyExc_AssertionError))), 0, 0, 0);
-      __PYX_ERR(0, 24, __pyx_L1_error)
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_key_must_be_exactly_16_bytes};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 39, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
     }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 39, __pyx_L1_error)
 
-  }
-  #else
-  if ((1)); else __PYX_ERR(0, 24, __pyx_L1_error)
-  #endif
-
-  /* "ftea/_xtea.pyx":25
+    /* "ftea/_xtea.pyx":38
+ *     cdef xtea_t _tea
  *     def __cinit__(self, const uint8_t[::1] key):
- *         assert key.shape[0] == 16
+ *         if key.shape[0] != 16:             # <<<<<<<<<<<<<<
+ *             raise ValueError("key must be exactly 16 bytes")
+ *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
+*/
+  }
+
+  /* "ftea/_xtea.pyx":40
+ *         if key.shape[0] != 16:
+ *             raise ValueError("key must be exactly 16 bytes")
  *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])             # <<<<<<<<<<<<<<
  * 
- *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+ *     cdef int _encode(self, const uint8_t[::1] data, uint8_t *outbuf,
 */
-  __pyx_t_2 = 0;
-  xtea_setkey((&__pyx_v_self->_tea), ((unsigned char const *)(&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_key.data) + __pyx_t_2)) ))))));
+  __pyx_t_5 = 0;
+  xtea_setkey((&__pyx_v_self->_tea), ((unsigned char const *)(&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_key.data) + __pyx_t_5)) ))))));
 
-  /* "ftea/_xtea.pyx":23
+  /* "ftea/_xtea.pyx":37
  * cdef class XTEA:
  *     cdef xtea_t _tea
  *     def __cinit__(self, const uint8_t[::1] key):             # <<<<<<<<<<<<<<
- *         assert key.shape[0] == 16
- *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
+ *         if key.shape[0] != 16:
+ *             raise ValueError("key must be exactly 16 bytes")
 */
 
   /* function exit code */
   __pyx_r = 0;
   goto __pyx_L0;
   __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
   __Pyx_AddTraceback("ftea._xtea.XTEA.__cinit__", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = -1;
   __pyx_L0:;
 
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-/* "ftea/_xtea.pyx":27
+/* "ftea/_xtea.pyx":42
  *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
  * 
- *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *     cdef int _encode(self, const uint8_t[::1] data, uint8_t *outbuf,             # <<<<<<<<<<<<<<
+ *                      uint8_t[::1] iv, int expected) except -1:
+ *         cdef const uint8_t *src = <const uint8_t *>b""
 */
 
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode_into(PyObject *__pyx_v_self, 
-#if CYTHON_VECTORCALL
-PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
-#else
-PyObject *__pyx_args, PyObject *__pyx_kwds
-#endif
-); /*proto*/
-static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch) {
-  int __pyx_v_ret;
+static int __pyx_f_4ftea_5_xtea_4XTEA__encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, uint8_t *__pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, int __pyx_v_expected) {
+  uint8_t const *__pyx_v_src;
+  int __pyx_v_written;
   int __pyx_r;
-  Py_ssize_t __pyx_t_1;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
   Py_ssize_t __pyx_t_2;
-  Py_ssize_t __pyx_t_3;
+  PyObject *__pyx_t_3 = NULL;
+  PyObject *__pyx_t_4 = NULL;
+  size_t __pyx_t_5;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("_encode", 0);
 
-  /* "ftea/_xtea.pyx":29
- *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
- *         cdef int ret
+  /* "ftea/_xtea.pyx":44
+ *     cdef int _encode(self, const uint8_t[::1] data, uint8_t *outbuf,
+ *                      uint8_t[::1] iv, int expected) except -1:
+ *         cdef const uint8_t *src = <const uint8_t *>b""             # <<<<<<<<<<<<<<
+ *         cdef int written
+ *         if data.shape[0]:
+*/
+  __pyx_v_src = ((uint8_t const *)((uint8_t const *)__pyx_k__5));
+
+  /* "ftea/_xtea.pyx":46
+ *         cdef const uint8_t *src = <const uint8_t *>b""
+ *         cdef int written
+ *         if data.shape[0]:             # <<<<<<<<<<<<<<
+ *             src = &data[0]
+ *         with nogil:
+*/
+  __pyx_t_1 = ((__pyx_v_data.shape[0]) != 0);
+
+  if (__pyx_t_1) {
+
+
+    /* "ftea/_xtea.pyx":47
+ *         cdef int written
+ *         if data.shape[0]:
+ *             src = &data[0]             # <<<<<<<<<<<<<<
+ *         with nogil:
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+*/
+    __pyx_t_2 = 0;
+    __pyx_v_src = (&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_2)) ))));
+
+    /* "ftea/_xtea.pyx":46
+ *         cdef const uint8_t *src = <const uint8_t *>b""
+ *         cdef int written
+ *         if data.shape[0]:             # <<<<<<<<<<<<<<
+ *             src = &data[0]
+ *         with nogil:
+*/
+  }
+
+  /* "ftea/_xtea.pyx":48
+ *         if data.shape[0]:
+ *             src = &data[0]
  *         with nogil:             # <<<<<<<<<<<<<<
- *             ret = xtea_encode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+ *         if written != expected:
 */
   {
       PyThreadState * _save;
@@ -18555,75 +18973,485 @@ static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_encode_into(struct __pyx_obj
       __Pyx_FastGIL_Remember();
       /*try:*/ {
 
-        /* "ftea/_xtea.pyx":30
- *         cdef int ret
+        /* "ftea/_xtea.pyx":49
+ *             src = &data[0]
  *         with nogil:
- *             ret = xtea_encode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])             # <<<<<<<<<<<<<<
- *         return ret
- * 
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])             # <<<<<<<<<<<<<<
+ *         if written != expected:
+ *             raise ValueError("XTEA encryption failed")
 */
-        __pyx_t_1 = 0;
         __pyx_t_2 = 0;
-        __pyx_t_3 = 0;
-        __pyx_v_ret = xtea_encode((&__pyx_v_self->_tea), ((void *)(&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_outbuf.data) + __pyx_t_1)) ))))), ((void const *)(&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_2)) ))))), ((int)(__pyx_v_data.shape[0])), (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_3)) )))));
+        __pyx_v_written = xtea_encode((&__pyx_v_self->_tea), __pyx_v_outbuf, __pyx_v_src, ((int)(__pyx_v_data.shape[0])), (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_2)) )))));
       }
 
-      /* "ftea/_xtea.pyx":29
- *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
- *         cdef int ret
+      /* "ftea/_xtea.pyx":48
+ *         if data.shape[0]:
+ *             src = &data[0]
  *         with nogil:             # <<<<<<<<<<<<<<
- *             ret = xtea_encode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+ *         if written != expected:
 */
       /*finally:*/ {
         /*normal exit:*/{
           __Pyx_FastGIL_Forget();
           PyEval_RestoreThread(_save);
-          goto __pyx_L5;
+          goto __pyx_L6;
         }
-        __pyx_L5:;
+        __pyx_L6:;
       }
   }
 
-  /* "ftea/_xtea.pyx":31
+  /* "ftea/_xtea.pyx":50
  *         with nogil:
- *             ret = xtea_encode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret             # <<<<<<<<<<<<<<
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+ *         if written != expected:             # <<<<<<<<<<<<<<
+ *             raise ValueError("XTEA encryption failed")
+ *         return written
+*/
+  __pyx_t_1 = (__pyx_v_written != __pyx_v_expected);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":51
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+ *         if written != expected:
+ *             raise ValueError("XTEA encryption failed")             # <<<<<<<<<<<<<<
+ *         return written
  * 
- *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+*/
+    __pyx_t_4 = NULL;
+    __pyx_t_5 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_XTEA_encryption_failed};
+      __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 51, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
+    }
+    __Pyx_Raise(__pyx_t_3, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __PYX_ERR(0, 51, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":50
+ *         with nogil:
+ *             written = xtea_encode(&self._tea, outbuf, src, <int>data.shape[0], &iv[0])
+ *         if written != expected:             # <<<<<<<<<<<<<<
+ *             raise ValueError("XTEA encryption failed")
+ *         return written
+*/
+  }
+
+  /* "ftea/_xtea.pyx":52
+ *         if written != expected:
+ *             raise ValueError("XTEA encryption failed")
+ *         return written             # <<<<<<<<<<<<<<
+ * 
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):
 */
   {
 
-    __pyx_r = __pyx_v_ret;
+    __pyx_r = __pyx_v_written;
   }
   goto __pyx_L0;
 
-  /* "ftea/_xtea.pyx":27
+  /* "ftea/_xtea.pyx":42
  *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
  * 
- *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *     cdef int _encode(self, const uint8_t[::1] data, uint8_t *outbuf,             # <<<<<<<<<<<<<<
+ *                      uint8_t[::1] iv, int expected) except -1:
+ *         cdef const uint8_t *src = <const uint8_t *>b""
 */
 
   /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_AddTraceback("ftea._xtea.XTEA._encode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
   __pyx_L0:;
 
 
+
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-/* Python wrapper */
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode_into(PyObject *__pyx_v_self, 
+/* "ftea/_xtea.pyx":54
+ *         return written
+ * 
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+*/
+
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_2encode_into, "XTEA.encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv) -> int");
-static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_3encode_into = {"encode_into", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_3encode_into, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_2encode_into};
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode_into(PyObject *__pyx_v_self, 
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch) {
+  int __pyx_v_size;
+  PyObject *__pyx_v_result = 0;
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("encode", 0);
+
+  /* "ftea/_xtea.pyx":55
+ * 
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):
+ *         check_iv(iv)             # <<<<<<<<<<<<<<
+ *         cdef int size = enclen(data.shape[0])
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+*/
+  __pyx_f_4ftea_5_xtea_check_iv(__pyx_v_iv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 55, __pyx_L1_error)
+
+  /* "ftea/_xtea.pyx":56
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])             # <<<<<<<<<<<<<<
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+ *         self._encode(data, <uint8_t *>PyBytes_AS_STRING(result), iv, size)
+*/
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_enclen((__pyx_v_data.shape[0]), 0); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 56, __pyx_L1_error)
+  __pyx_v_size = __pyx_t_1;
+
+  /* "ftea/_xtea.pyx":57
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)             # <<<<<<<<<<<<<<
+ *         self._encode(data, <uint8_t *>PyBytes_AS_STRING(result), iv, size)
+ *         return result
+*/
+  __pyx_t_2 = PyBytes_FromStringAndSize(NULL, __pyx_v_size); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 57, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_v_result = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
+
+  /* "ftea/_xtea.pyx":58
+ *         cdef int size = enclen(data.shape[0])
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+ *         self._encode(data, <uint8_t *>PyBytes_AS_STRING(result), iv, size)             # <<<<<<<<<<<<<<
+ *         return result
+ * 
+*/
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA__encode(__pyx_v_self, __pyx_v_data, ((uint8_t *)PyBytes_AS_STRING(__pyx_v_result)), __pyx_v_iv, __pyx_v_size); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 58, __pyx_L1_error)
+
+
+  /* "ftea/_xtea.pyx":59
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+ *         self._encode(data, <uint8_t *>PyBytes_AS_STRING(result), iv, size)
+ *         return result             # <<<<<<<<<<<<<<
+ * 
+ *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+*/
+  {
+    PyObject *__pyx_temp;
+    {
+      __pyx_temp = __pyx_r;
+      __Pyx_INCREF(__pyx_v_result);
+      __pyx_r = __pyx_v_result;
+    }
+    __Pyx_XDECREF(__pyx_temp);
+  }
+  goto __pyx_L0;
+
+  /* "ftea/_xtea.pyx":54
+ *         return written
+ * 
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.encode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = 0;
+  __pyx_L0:;
+
+  __Pyx_XDECREF(__pyx_v_result);
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* Python wrapper */
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_2encode, "XTEA.encode(self, const uint8_t[::1] data, uint8_t[::1] iv) -> bytes");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_3encode = {"encode", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_3encode, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_2encode};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_3encode(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  __Pyx_memviewslice __pyx_v_data = { 0, 0, { 0 }, { 0 }, { 0 } };
+  __Pyx_memviewslice __pyx_v_iv = { 0, 0, { 0 }, { 0 }, { 0 } };
+  #if !CYTHON_VECTORCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[2] = {0,0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("encode (wrapper)", 0);
+  #if !CYTHON_VECTORCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_iv,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 54, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  2:
+        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 54, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 54, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "encode", 0) < (0)) __PYX_ERR(0, 54, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("encode", 1, 2, 2, i); __PYX_ERR(0, 54, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 2)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 54, __pyx_L3_error)
+      values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 54, __pyx_L3_error)
+    }
+    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 54, __pyx_L3_error)
+    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 54, __pyx_L3_error)
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("encode", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 54, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_data, 1);
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_iv, 1);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.encode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_2encode(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_iv);
+
+  /* function exit code */
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_data, 1);
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_iv, 1);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv) {
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("encode", 0);
+  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 54, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 54, __pyx_L1_error) }
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_encode(__pyx_v_self, __pyx_v_data, __pyx_v_iv, 1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 54, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  {
+    PyObject *__pyx_temp;
+    {
+      __pyx_temp = __pyx_r;
+      __pyx_r = __pyx_t_1;
+    }
+    __Pyx_XDECREF(__pyx_temp);
+  }
+  __pyx_t_1 = 0;
+  goto __pyx_L0;
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.encode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  __pyx_L0:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "ftea/_xtea.pyx":61
+ *         return result
+ * 
+ *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+*/
+
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5encode_into(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch) {
+  int __pyx_v_size;
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  int __pyx_t_2;
+  PyObject *__pyx_t_3 = NULL;
+  PyObject *__pyx_t_4 = NULL;
+  size_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("encode_into", 0);
+
+  /* "ftea/_xtea.pyx":62
+ * 
+ *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+ *         check_iv(iv)             # <<<<<<<<<<<<<<
+ *         cdef int size = enclen(data.shape[0])
+ *         if outbuf.shape[0] < size:
+*/
+  __pyx_f_4ftea_5_xtea_check_iv(__pyx_v_iv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 62, __pyx_L1_error)
+
+  /* "ftea/_xtea.pyx":63
+ *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])             # <<<<<<<<<<<<<<
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")
+*/
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_enclen((__pyx_v_data.shape[0]), 0); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 63, __pyx_L1_error)
+  __pyx_v_size = __pyx_t_1;
+
+  /* "ftea/_xtea.pyx":64
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+ *         if outbuf.shape[0] < size:             # <<<<<<<<<<<<<<
+ *             raise ValueError("output buffer is too small")
+ *         return self._encode(data, &outbuf[0], iv, size)
+*/
+  __pyx_t_2 = ((__pyx_v_outbuf.shape[0]) < __pyx_v_size);
+
+  if (unlikely(__pyx_t_2)) {
+
+
+    /* "ftea/_xtea.pyx":65
+ *         cdef int size = enclen(data.shape[0])
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")             # <<<<<<<<<<<<<<
+ *         return self._encode(data, &outbuf[0], iv, size)
+ * 
+*/
+    __pyx_t_4 = NULL;
+    __pyx_t_5 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_output_buffer_is_too_small};
+      __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 65, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
+    }
+    __Pyx_Raise(__pyx_t_3, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __PYX_ERR(0, 65, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":64
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+ *         if outbuf.shape[0] < size:             # <<<<<<<<<<<<<<
+ *             raise ValueError("output buffer is too small")
+ *         return self._encode(data, &outbuf[0], iv, size)
+*/
+  }
+
+  /* "ftea/_xtea.pyx":66
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")
+ *         return self._encode(data, &outbuf[0], iv, size)             # <<<<<<<<<<<<<<
+ * 
+ *     cdef int _decode_tail(self, const uint8_t[::1] data, uint8_t[::1] iv,
+*/
+  __pyx_t_6 = 0;
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA__encode(__pyx_v_self, __pyx_v_data, (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_outbuf.data) + __pyx_t_6)) )))), __pyx_v_iv, __pyx_v_size); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 66, __pyx_L1_error)
+  {
+    __pyx_r = __pyx_t_1;
+  }
+  goto __pyx_L0;
+
+  /* "ftea/_xtea.pyx":61
+ *         return result
+ * 
+ *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.encode_into", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = 0;
+  __pyx_L0:;
+
+
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* Python wrapper */
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5encode_into(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_4encode_into, "XTEA.encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv) -> int");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_5encode_into = {"encode_into", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_5encode_into, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_4encode_into};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5encode_into(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -18655,46 +19483,46 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_outbuf,&__pyx_mstate_global->__pyx_n_u_iv,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 27, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 61, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 27, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 61, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 27, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 61, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 27, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 61, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "encode_into", 0) < (0)) __PYX_ERR(0, 27, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "encode_into", 0) < (0)) __PYX_ERR(0, 61, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 3; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("encode_into", 1, 3, 3, i); __PYX_ERR(0, 27, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("encode_into", 1, 3, 3, i); __PYX_ERR(0, 61, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 3)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 27, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 61, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 27, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 61, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 27, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 61, __pyx_L3_error)
     }
-    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 27, __pyx_L3_error)
-    __pyx_v_outbuf = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_outbuf.memview)) __PYX_ERR(0, 27, __pyx_L3_error)
-    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[2], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 27, __pyx_L3_error)
+    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 61, __pyx_L3_error)
+    __pyx_v_outbuf = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_outbuf.memview)) __PYX_ERR(0, 61, __pyx_L3_error)
+    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[2], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 61, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("encode_into", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 27, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("encode_into", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 61, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -18708,7 +19536,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_2encode_into(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv);
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_4encode_into(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -18721,7 +19549,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv) {
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4encode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
@@ -18730,11 +19558,11 @@ static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode_into(struct __pyx_obj_4ftea
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("encode_into", 0);
-  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 27, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_outbuf.memview)) { __Pyx_RaiseUnboundLocalError("outbuf"); __PYX_ERR(0, 27, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 27, __pyx_L1_error) }
-  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_encode_into(__pyx_v_self, __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv, 1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 27, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 27, __pyx_L1_error)
+  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 61, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_outbuf.memview)) { __Pyx_RaiseUnboundLocalError("outbuf"); __PYX_ERR(0, 61, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 61, __pyx_L1_error) }
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_encode_into(__pyx_v_self, __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv, 1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
 
   {
@@ -18759,15 +19587,815 @@ static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_2encode_into(struct __pyx_obj_4ftea
   return __pyx_r;
 }
 
-/* "ftea/_xtea.pyx":33
- *         return ret
+/* "ftea/_xtea.pyx":68
+ *         return self._encode(data, &outbuf[0], iv, size)
  * 
- *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *     cdef int _decode_tail(self, const uint8_t[::1] data, uint8_t[::1] iv,             # <<<<<<<<<<<<<<
+ *                           uint8_t tail[8], uint8_t final_iv[8]) except -1:
+ *         check_iv(iv)
 */
 
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5decode_into(PyObject *__pyx_v_self, 
+static int __pyx_f_4ftea_5_xtea_4XTEA__decode_tail(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, uint8_t *__pyx_v_tail, uint8_t *__pyx_v_final_iv) {
+  int __pyx_v_prefix;
+  int __pyx_v_padding;
+  int __pyx_v_i;
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  size_t __pyx_t_4;
+  int __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  int __pyx_t_7;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("_decode_tail", 0);
+
+  /* "ftea/_xtea.pyx":70
+ *     cdef int _decode_tail(self, const uint8_t[::1] data, uint8_t[::1] iv,
+ *                           uint8_t tail[8], uint8_t final_iv[8]) except -1:
+ *         check_iv(iv)             # <<<<<<<<<<<<<<
+ *         if data.shape[0] > INT_MAX:
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+*/
+  __pyx_f_4ftea_5_xtea_check_iv(__pyx_v_iv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 70, __pyx_L1_error)
+
+  /* "ftea/_xtea.pyx":71
+ *                           uint8_t tail[8], uint8_t final_iv[8]) except -1:
+ *         check_iv(iv)
+ *         if data.shape[0] > INT_MAX:             # <<<<<<<<<<<<<<
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *         if data.shape[0] < 8 or data.shape[0] % 8:
+*/
+  __pyx_t_1 = ((__pyx_v_data.shape[0]) > INT_MAX);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":72
+ *         check_iv(iv)
+ *         if data.shape[0] > INT_MAX:
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")             # <<<<<<<<<<<<<<
+ *         if data.shape[0] < 8 or data.shape[0] % 8:
+ *             raise ValueError("ciphertext length must be a positive multiple of 8")
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_ciphertext_length_exceeds_the_XT};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_OverflowError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 72, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 72, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":71
+ *                           uint8_t tail[8], uint8_t final_iv[8]) except -1:
+ *         check_iv(iv)
+ *         if data.shape[0] > INT_MAX:             # <<<<<<<<<<<<<<
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *         if data.shape[0] < 8 or data.shape[0] % 8:
+*/
+  }
+
+  /* "ftea/_xtea.pyx":73
+ *         if data.shape[0] > INT_MAX:
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *         if data.shape[0] < 8 or data.shape[0] % 8:             # <<<<<<<<<<<<<<
+ *             raise ValueError("ciphertext length must be a positive multiple of 8")
+ * 
+*/
+  __pyx_t_5 = ((__pyx_v_data.shape[0]) < 8);
+
+  if (!__pyx_t_5) {
+
+  } else {
+
+    __pyx_t_1 = __pyx_t_5;
+
+    goto __pyx_L5_bool_binop_done;
+  }
+  __pyx_t_5 = (((__pyx_v_data.shape[0]) % 8) != 0);
+
+
+  __pyx_t_1 = __pyx_t_5;
+
+  __pyx_L5_bool_binop_done:;
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":74
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *         if data.shape[0] < 8 or data.shape[0] % 8:
+ *             raise ValueError("ciphertext length must be a positive multiple of 8")             # <<<<<<<<<<<<<<
+ * 
+ *         # Decrypt the last CBC block first so padding and output capacity can
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_ciphertext_length_must_be_a_posi};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 74, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 74, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":73
+ *         if data.shape[0] > INT_MAX:
+ *             raise OverflowError("ciphertext length exceeds the XTEA C int limit")
+ *         if data.shape[0] < 8 or data.shape[0] % 8:             # <<<<<<<<<<<<<<
+ *             raise ValueError("ciphertext length must be a positive multiple of 8")
+ * 
+*/
+  }
+
+  /* "ftea/_xtea.pyx":78
+ *         # Decrypt the last CBC block first so padding and output capacity can
+ *         # be checked before writing to the caller's output buffer or IV.
+ *         cdef int prefix = <int>data.shape[0] - 8             # <<<<<<<<<<<<<<
+ *         if prefix:
+ *             memcpy(final_iv, &data[prefix - 8], 8)
+*/
+  __pyx_v_prefix = (((int)(__pyx_v_data.shape[0])) - 8);
+
+  /* "ftea/_xtea.pyx":79
+ *         # be checked before writing to the caller's output buffer or IV.
+ *         cdef int prefix = <int>data.shape[0] - 8
+ *         if prefix:             # <<<<<<<<<<<<<<
+ *             memcpy(final_iv, &data[prefix - 8], 8)
+ *         else:
+*/
+  __pyx_t_1 = (__pyx_v_prefix != 0);
+
+  if (__pyx_t_1) {
+
+
+    /* "ftea/_xtea.pyx":80
+ *         cdef int prefix = <int>data.shape[0] - 8
+ *         if prefix:
+ *             memcpy(final_iv, &data[prefix - 8], 8)             # <<<<<<<<<<<<<<
+ *         else:
+ *             memcpy(final_iv, &iv[0], 8)
+*/
+    __pyx_t_6 = (__pyx_v_prefix - 8);
+    (void)(memcpy(__pyx_v_final_iv, (&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_6)) )))), 8));
+
+    /* "ftea/_xtea.pyx":79
+ *         # be checked before writing to the caller's output buffer or IV.
+ *         cdef int prefix = <int>data.shape[0] - 8
+ *         if prefix:             # <<<<<<<<<<<<<<
+ *             memcpy(final_iv, &data[prefix - 8], 8)
+ *         else:
+*/
+    goto __pyx_L7;
+  }
+
+  /* "ftea/_xtea.pyx":82
+ *             memcpy(final_iv, &data[prefix - 8], 8)
+ *         else:
+ *             memcpy(final_iv, &iv[0], 8)             # <<<<<<<<<<<<<<
+ *         if xtea_decodecbc(&self._tea, tail, &data[prefix], 8, final_iv) != 0:
+ *             raise ValueError("XTEA decryption failed")
+*/
+  /*else*/ {
+    __pyx_t_6 = 0;
+    (void)(memcpy(__pyx_v_final_iv, (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_6)) )))), 8));
+  }
+  __pyx_L7:;
+
+  /* "ftea/_xtea.pyx":83
+ *         else:
+ *             memcpy(final_iv, &iv[0], 8)
+ *         if xtea_decodecbc(&self._tea, tail, &data[prefix], 8, final_iv) != 0:             # <<<<<<<<<<<<<<
+ *             raise ValueError("XTEA decryption failed")
+ *         cdef int padding = tail[7]
+*/
+  __pyx_t_6 = __pyx_v_prefix;
+  __pyx_t_1 = (xtea_decodecbc((&__pyx_v_self->_tea), __pyx_v_tail, (&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_6)) )))), 8, __pyx_v_final_iv) != 0);
+
+  if (unlikely(__pyx_t_1)) {
+
+
+    /* "ftea/_xtea.pyx":84
+ *             memcpy(final_iv, &iv[0], 8)
+ *         if xtea_decodecbc(&self._tea, tail, &data[prefix], 8, final_iv) != 0:
+ *             raise ValueError("XTEA decryption failed")             # <<<<<<<<<<<<<<
+ *         cdef int padding = tail[7]
+ *         cdef int i
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_XTEA_decryption_failed};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 84, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 84, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":83
+ *         else:
+ *             memcpy(final_iv, &iv[0], 8)
+ *         if xtea_decodecbc(&self._tea, tail, &data[prefix], 8, final_iv) != 0:             # <<<<<<<<<<<<<<
+ *             raise ValueError("XTEA decryption failed")
+ *         cdef int padding = tail[7]
+*/
+  }
+
+  /* "ftea/_xtea.pyx":85
+ *         if xtea_decodecbc(&self._tea, tail, &data[prefix], 8, final_iv) != 0:
+ *             raise ValueError("XTEA decryption failed")
+ *         cdef int padding = tail[7]             # <<<<<<<<<<<<<<
+ *         cdef int i
+ *         if not 1 <= padding <= 8:
+*/
+  __pyx_v_padding = (__pyx_v_tail[7]);
+
+  /* "ftea/_xtea.pyx":87
+ *         cdef int padding = tail[7]
+ *         cdef int i
+ *         if not 1 <= padding <= 8:             # <<<<<<<<<<<<<<
+ *             raise ValueError("invalid PKCS#7 padding")
+ *         for i in range(8 - padding, 7):
+*/
+  __pyx_t_1 = (1 <= __pyx_v_padding);
+  if (__pyx_t_1) {
+    __pyx_t_1 = (__pyx_v_padding <= 8);
+  }
+  __pyx_t_5 = (!__pyx_t_1);
+
+
+  if (unlikely(__pyx_t_5)) {
+
+
+    /* "ftea/_xtea.pyx":88
+ *         cdef int i
+ *         if not 1 <= padding <= 8:
+ *             raise ValueError("invalid PKCS#7 padding")             # <<<<<<<<<<<<<<
+ *         for i in range(8 - padding, 7):
+ *             if tail[i] != padding:
+*/
+    __pyx_t_3 = NULL;
+    __pyx_t_4 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_invalid_PKCS_7_padding};
+      __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 88, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 88, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":87
+ *         cdef int padding = tail[7]
+ *         cdef int i
+ *         if not 1 <= padding <= 8:             # <<<<<<<<<<<<<<
+ *             raise ValueError("invalid PKCS#7 padding")
+ *         for i in range(8 - padding, 7):
+*/
+  }
+
+  /* "ftea/_xtea.pyx":89
+ *         if not 1 <= padding <= 8:
+ *             raise ValueError("invalid PKCS#7 padding")
+ *         for i in range(8 - padding, 7):             # <<<<<<<<<<<<<<
+ *             if tail[i] != padding:
+ *                 raise ValueError("invalid PKCS#7 padding")
+*/
+  for (__pyx_t_7 = (8 - __pyx_v_padding); __pyx_t_7 < 7; __pyx_t_7+=1) {
+    __pyx_v_i = __pyx_t_7;
+
+    /* "ftea/_xtea.pyx":90
+ *             raise ValueError("invalid PKCS#7 padding")
+ *         for i in range(8 - padding, 7):
+ *             if tail[i] != padding:             # <<<<<<<<<<<<<<
+ *                 raise ValueError("invalid PKCS#7 padding")
+ *         return <int>data.shape[0] - padding
+*/
+    __pyx_t_5 = ((__pyx_v_tail[__pyx_v_i]) != __pyx_v_padding);
+
+    if (unlikely(__pyx_t_5)) {
+
+
+      /* "ftea/_xtea.pyx":91
+ *         for i in range(8 - padding, 7):
+ *             if tail[i] != padding:
+ *                 raise ValueError("invalid PKCS#7 padding")             # <<<<<<<<<<<<<<
+ *         return <int>data.shape[0] - padding
+ * 
+*/
+      __pyx_t_3 = NULL;
+      __pyx_t_4 = 1;
+      {
+        PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_invalid_PKCS_7_padding};
+        __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+        if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 91, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_2);
+      }
+      __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+      __PYX_ERR(0, 91, __pyx_L1_error)
+
+      /* "ftea/_xtea.pyx":90
+ *             raise ValueError("invalid PKCS#7 padding")
+ *         for i in range(8 - padding, 7):
+ *             if tail[i] != padding:             # <<<<<<<<<<<<<<
+ *                 raise ValueError("invalid PKCS#7 padding")
+ *         return <int>data.shape[0] - padding
+*/
+    }
+  }
+
+  /* "ftea/_xtea.pyx":92
+ *             if tail[i] != padding:
+ *                 raise ValueError("invalid PKCS#7 padding")
+ *         return <int>data.shape[0] - padding             # <<<<<<<<<<<<<<
+ * 
+ *     cdef void _finish_decode(self, const uint8_t[::1] data, uint8_t[::1] iv,
+*/
+  {
+
+    __pyx_r = (((int)(__pyx_v_data.shape[0])) - __pyx_v_padding);
+  }
+  goto __pyx_L0;
+
+  /* "ftea/_xtea.pyx":68
+ *         return self._encode(data, &outbuf[0], iv, size)
+ * 
+ *     cdef int _decode_tail(self, const uint8_t[::1] data, uint8_t[::1] iv,             # <<<<<<<<<<<<<<
+ *                           uint8_t tail[8], uint8_t final_iv[8]) except -1:
+ *         check_iv(iv)
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_AddTraceback("ftea._xtea.XTEA._decode_tail", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
+  __pyx_L0:;
+
+
+
+
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "ftea/_xtea.pyx":94
+ *         return <int>data.shape[0] - padding
+ * 
+ *     cdef void _finish_decode(self, const uint8_t[::1] data, uint8_t[::1] iv,             # <<<<<<<<<<<<<<
+ *                              uint8_t *outbuf, int size, uint8_t tail[8],
+ *                              uint8_t final_iv[8]) except *:
+*/
+
+static void __pyx_f_4ftea_5_xtea_4XTEA__finish_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, uint8_t *__pyx_v_outbuf, int __pyx_v_size, uint8_t *__pyx_v_tail, uint8_t *__pyx_v_final_iv) {
+  int __pyx_v_prefix;
+  int __pyx_v_status;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
+  PyObject *__pyx_t_4 = NULL;
+  PyObject *__pyx_t_5 = NULL;
+  size_t __pyx_t_6;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("_finish_decode", 0);
+
+  /* "ftea/_xtea.pyx":97
+ *                              uint8_t *outbuf, int size, uint8_t tail[8],
+ *                              uint8_t final_iv[8]) except *:
+ *         cdef int prefix = <int>data.shape[0] - 8             # <<<<<<<<<<<<<<
+ *         cdef int status
+ *         if prefix:
+*/
+  __pyx_v_prefix = (((int)(__pyx_v_data.shape[0])) - 8);
+
+  /* "ftea/_xtea.pyx":99
+ *         cdef int prefix = <int>data.shape[0] - 8
+ *         cdef int status
+ *         if prefix:             # <<<<<<<<<<<<<<
+ *             with nogil:
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+*/
+  __pyx_t_1 = (__pyx_v_prefix != 0);
+
+  if (__pyx_t_1) {
+
+
+    /* "ftea/_xtea.pyx":100
+ *         cdef int status
+ *         if prefix:
+ *             with nogil:             # <<<<<<<<<<<<<<
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+ *             if status != 0:
+*/
+    {
+        PyThreadState * _save;
+        _save = PyEval_SaveThread();
+        __Pyx_FastGIL_Remember();
+        /*try:*/ {
+
+          /* "ftea/_xtea.pyx":101
+ *         if prefix:
+ *             with nogil:
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])             # <<<<<<<<<<<<<<
+ *             if status != 0:
+ *                 raise ValueError("XTEA decryption failed")
+*/
+          __pyx_t_2 = 0;
+          __pyx_t_3 = 0;
+          __pyx_v_status = xtea_decodecbc((&__pyx_v_self->_tea), __pyx_v_outbuf, (&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_2)) )))), __pyx_v_prefix, (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_3)) )))));
+        }
+
+        /* "ftea/_xtea.pyx":100
+ *         cdef int status
+ *         if prefix:
+ *             with nogil:             # <<<<<<<<<<<<<<
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+ *             if status != 0:
+*/
+        /*finally:*/ {
+          /*normal exit:*/{
+            __Pyx_FastGIL_Forget();
+            PyEval_RestoreThread(_save);
+            goto __pyx_L6;
+          }
+          __pyx_L6:;
+        }
+    }
+
+    /* "ftea/_xtea.pyx":102
+ *             with nogil:
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+ *             if status != 0:             # <<<<<<<<<<<<<<
+ *                 raise ValueError("XTEA decryption failed")
+ *         if size > prefix:
+*/
+    __pyx_t_1 = (__pyx_v_status != 0);
+
+    if (unlikely(__pyx_t_1)) {
+
+
+      /* "ftea/_xtea.pyx":103
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+ *             if status != 0:
+ *                 raise ValueError("XTEA decryption failed")             # <<<<<<<<<<<<<<
+ *         if size > prefix:
+ *             memcpy(outbuf + prefix, tail, size - prefix)
+*/
+      __pyx_t_5 = NULL;
+      __pyx_t_6 = 1;
+      {
+        PyObject *__pyx_callargs[2] = {__pyx_t_5, __pyx_mstate_global->__pyx_kp_u_XTEA_decryption_failed};
+        __pyx_t_4 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
+        if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 103, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_4);
+      }
+      __Pyx_Raise(__pyx_t_4, 0, 0, 0);
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+      __PYX_ERR(0, 103, __pyx_L1_error)
+
+      /* "ftea/_xtea.pyx":102
+ *             with nogil:
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+ *             if status != 0:             # <<<<<<<<<<<<<<
+ *                 raise ValueError("XTEA decryption failed")
+ *         if size > prefix:
+*/
+    }
+
+    /* "ftea/_xtea.pyx":99
+ *         cdef int prefix = <int>data.shape[0] - 8
+ *         cdef int status
+ *         if prefix:             # <<<<<<<<<<<<<<
+ *             with nogil:
+ *                 status = xtea_decodecbc(&self._tea, outbuf, &data[0], prefix, &iv[0])
+*/
+  }
+
+  /* "ftea/_xtea.pyx":104
+ *             if status != 0:
+ *                 raise ValueError("XTEA decryption failed")
+ *         if size > prefix:             # <<<<<<<<<<<<<<
+ *             memcpy(outbuf + prefix, tail, size - prefix)
+ *         memcpy(&iv[0], final_iv, 8)
+*/
+  __pyx_t_1 = (__pyx_v_size > __pyx_v_prefix);
+
+  if (__pyx_t_1) {
+
+
+    /* "ftea/_xtea.pyx":105
+ *                 raise ValueError("XTEA decryption failed")
+ *         if size > prefix:
+ *             memcpy(outbuf + prefix, tail, size - prefix)             # <<<<<<<<<<<<<<
+ *         memcpy(&iv[0], final_iv, 8)
+ * 
+*/
+    (void)(memcpy((__pyx_v_outbuf + __pyx_v_prefix), __pyx_v_tail, (__pyx_v_size - __pyx_v_prefix)));
+
+    /* "ftea/_xtea.pyx":104
+ *             if status != 0:
+ *                 raise ValueError("XTEA decryption failed")
+ *         if size > prefix:             # <<<<<<<<<<<<<<
+ *             memcpy(outbuf + prefix, tail, size - prefix)
+ *         memcpy(&iv[0], final_iv, 8)
+*/
+  }
+
+  /* "ftea/_xtea.pyx":106
+ *         if size > prefix:
+ *             memcpy(outbuf + prefix, tail, size - prefix)
+ *         memcpy(&iv[0], final_iv, 8)             # <<<<<<<<<<<<<<
+ * 
+ *     cpdef bytes decode(self, const uint8_t[::1] data, uint8_t[::1] iv):
+*/
+  __pyx_t_3 = 0;
+  (void)(memcpy((&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_3)) )))), __pyx_v_final_iv, 8));
+
+  /* "ftea/_xtea.pyx":94
+ *         return <int>data.shape[0] - padding
+ * 
+ *     cdef void _finish_decode(self, const uint8_t[::1] data, uint8_t[::1] iv,             # <<<<<<<<<<<<<<
+ *                              uint8_t *outbuf, int size, uint8_t tail[8],
+ *                              uint8_t final_iv[8]) except *:
+*/
+
+  /* function exit code */
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_AddTraceback("ftea._xtea.XTEA._finish_decode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_L0:;
+
+
+
+  __Pyx_RefNannyFinishContext();
+}
+
+/* "ftea/_xtea.pyx":108
+ *         memcpy(&iv[0], final_iv, 8)
+ * 
+ *     cpdef bytes decode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+*/
+
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_7decode(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+static PyObject *__pyx_f_4ftea_5_xtea_4XTEA_decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch) {
+  uint8_t __pyx_v_tail[8];
+  uint8_t __pyx_v_final_iv[8];
+  int __pyx_v_size;
+  PyObject *__pyx_v_result = 0;
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("decode", 0);
+
+  /* "ftea/_xtea.pyx":111
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)             # <<<<<<<<<<<<<<
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+ *         self._finish_decode(data, iv, <uint8_t *>PyBytes_AS_STRING(result),
+*/
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA__decode_tail(__pyx_v_self, __pyx_v_data, __pyx_v_iv, __pyx_v_tail, __pyx_v_final_iv); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 111, __pyx_L1_error)
+  __pyx_v_size = __pyx_t_1;
+
+  /* "ftea/_xtea.pyx":112
+ *         cdef uint8_t final_iv[8]
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)             # <<<<<<<<<<<<<<
+ *         self._finish_decode(data, iv, <uint8_t *>PyBytes_AS_STRING(result),
+ *                             size, tail, final_iv)
+*/
+  __pyx_t_2 = PyBytes_FromStringAndSize(NULL, __pyx_v_size); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 112, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_v_result = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
+
+  /* "ftea/_xtea.pyx":113
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)
+ *         cdef bytes result = PyBytes_FromStringAndSize(NULL, size)
+ *         self._finish_decode(data, iv, <uint8_t *>PyBytes_AS_STRING(result),             # <<<<<<<<<<<<<<
+ *                             size, tail, final_iv)
+ *         return result
+*/
+  __pyx_f_4ftea_5_xtea_4XTEA__finish_decode(__pyx_v_self, __pyx_v_data, __pyx_v_iv, ((uint8_t *)PyBytes_AS_STRING(__pyx_v_result)), __pyx_v_size, __pyx_v_tail, __pyx_v_final_iv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 113, __pyx_L1_error)
+
+  /* "ftea/_xtea.pyx":115
+ *         self._finish_decode(data, iv, <uint8_t *>PyBytes_AS_STRING(result),
+ *                             size, tail, final_iv)
+ *         return result             # <<<<<<<<<<<<<<
+ * 
+ *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
+*/
+  {
+    PyObject *__pyx_temp;
+    {
+      __pyx_temp = __pyx_r;
+      __Pyx_INCREF(__pyx_v_result);
+      __pyx_r = __pyx_v_result;
+    }
+    __Pyx_XDECREF(__pyx_temp);
+  }
+  goto __pyx_L0;
+
+  /* "ftea/_xtea.pyx":108
+ *         memcpy(&iv[0], final_iv, 8)
+ * 
+ *     cpdef bytes decode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.decode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = 0;
+  __pyx_L0:;
+
+
+
+  __Pyx_XDECREF(__pyx_v_result);
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* Python wrapper */
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_7decode(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_6decode, "XTEA.decode(self, const uint8_t[::1] data, uint8_t[::1] iv) -> bytes");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_7decode = {"decode", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_7decode, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_6decode};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_7decode(PyObject *__pyx_v_self, 
+#if CYTHON_VECTORCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  __Pyx_memviewslice __pyx_v_data = { 0, 0, { 0 }, { 0 }, { 0 } };
+  __Pyx_memviewslice __pyx_v_iv = { 0, 0, { 0 }, { 0 }, { 0 } };
+  #if !CYTHON_VECTORCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[2] = {0,0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("decode (wrapper)", 0);
+  #if !CYTHON_VECTORCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_iv,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 108, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  2:
+        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 108, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 108, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "decode", 0) < (0)) __PYX_ERR(0, 108, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("decode", 1, 2, 2, i); __PYX_ERR(0, 108, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 2)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 108, __pyx_L3_error)
+      values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 108, __pyx_L3_error)
+    }
+    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 108, __pyx_L3_error)
+    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 108, __pyx_L3_error)
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("decode", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 108, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_data, 1);
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_iv, 1);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.decode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_6decode(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_iv);
+
+  /* function exit code */
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_data, 1);
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_iv, 1);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_6decode(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_iv) {
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("decode", 0);
+  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 108, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 108, __pyx_L1_error) }
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_decode(__pyx_v_self, __pyx_v_data, __pyx_v_iv, 1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 108, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  {
+    PyObject *__pyx_temp;
+    {
+      __pyx_temp = __pyx_r;
+      __pyx_r = __pyx_t_1;
+    }
+    __Pyx_XDECREF(__pyx_temp);
+  }
+  __pyx_t_1 = 0;
+  goto __pyx_L0;
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.decode", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  __pyx_L0:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "ftea/_xtea.pyx":117
+ *         return result
+ * 
+ *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+*/
+
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_9decode_into(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -18775,91 +20403,168 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
 static CYTHON_INLINE int __pyx_f_4ftea_5_xtea_4XTEA_decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv, CYTHON_UNUSED int __pyx_skip_dispatch) {
-  int __pyx_v_ret;
+  uint8_t __pyx_v_tail[8];
+  uint8_t __pyx_v_final_iv[8];
+  int __pyx_v_size;
+  uint8_t *__pyx_v_dst;
   int __pyx_r;
-  Py_ssize_t __pyx_t_1;
-  Py_ssize_t __pyx_t_2;
-  Py_ssize_t __pyx_t_3;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  int __pyx_t_2;
+  PyObject *__pyx_t_3 = NULL;
+  PyObject *__pyx_t_4 = NULL;
+  size_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("decode_into", 0);
 
-  /* "ftea/_xtea.pyx":35
- *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
- *         cdef int ret
- *         with nogil:             # <<<<<<<<<<<<<<
- *             ret = xtea_decode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret
+  /* "ftea/_xtea.pyx":120
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)             # <<<<<<<<<<<<<<
+ *         cdef uint8_t *dst = NULL
+ *         if outbuf.shape[0] < size:
 */
-  {
-      PyThreadState * _save;
-      _save = PyEval_SaveThread();
-      __Pyx_FastGIL_Remember();
-      /*try:*/ {
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA__decode_tail(__pyx_v_self, __pyx_v_data, __pyx_v_iv, __pyx_v_tail, __pyx_v_final_iv); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 120, __pyx_L1_error)
+  __pyx_v_size = __pyx_t_1;
 
-        /* "ftea/_xtea.pyx":36
- *         cdef int ret
- *         with nogil:
- *             ret = xtea_decode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])             # <<<<<<<<<<<<<<
- *         return ret
+  /* "ftea/_xtea.pyx":121
+ *         cdef uint8_t final_iv[8]
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)
+ *         cdef uint8_t *dst = NULL             # <<<<<<<<<<<<<<
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")
 */
-        __pyx_t_1 = 0;
-        __pyx_t_2 = 0;
-        __pyx_t_3 = 0;
-        __pyx_v_ret = xtea_decode((&__pyx_v_self->_tea), ((void *)(&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_outbuf.data) + __pyx_t_1)) ))))), ((void const *)(&(*((uint8_t const  *) ( /* dim=0 */ ((char *) (((uint8_t const  *) __pyx_v_data.data) + __pyx_t_2)) ))))), ((int)(__pyx_v_data.shape[0])), (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_iv.data) + __pyx_t_3)) )))));
-      }
+  __pyx_v_dst = NULL;
 
-      /* "ftea/_xtea.pyx":35
- *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):
- *         cdef int ret
- *         with nogil:             # <<<<<<<<<<<<<<
- *             ret = xtea_decode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret
+  /* "ftea/_xtea.pyx":122
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)
+ *         cdef uint8_t *dst = NULL
+ *         if outbuf.shape[0] < size:             # <<<<<<<<<<<<<<
+ *             raise ValueError("output buffer is too small")
+ *         if size:
 */
-      /*finally:*/ {
-        /*normal exit:*/{
-          __Pyx_FastGIL_Forget();
-          PyEval_RestoreThread(_save);
-          goto __pyx_L5;
-        }
-        __pyx_L5:;
-      }
+  __pyx_t_2 = ((__pyx_v_outbuf.shape[0]) < __pyx_v_size);
+
+  if (unlikely(__pyx_t_2)) {
+
+
+    /* "ftea/_xtea.pyx":123
+ *         cdef uint8_t *dst = NULL
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")             # <<<<<<<<<<<<<<
+ *         if size:
+ *             dst = &outbuf[0]
+*/
+    __pyx_t_4 = NULL;
+    __pyx_t_5 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_output_buffer_is_too_small};
+      __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 123, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
+    }
+    __Pyx_Raise(__pyx_t_3, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __PYX_ERR(0, 123, __pyx_L1_error)
+
+    /* "ftea/_xtea.pyx":122
+ *         cdef int size = self._decode_tail(data, iv, tail, final_iv)
+ *         cdef uint8_t *dst = NULL
+ *         if outbuf.shape[0] < size:             # <<<<<<<<<<<<<<
+ *             raise ValueError("output buffer is too small")
+ *         if size:
+*/
   }
 
-  /* "ftea/_xtea.pyx":37
- *         with nogil:
- *             ret = xtea_decode(&self._tea, <void*>&outbuf[0], <const void *>&data[0], <int>data.shape[0], &iv[0])
- *         return ret             # <<<<<<<<<<<<<<
+  /* "ftea/_xtea.pyx":124
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")
+ *         if size:             # <<<<<<<<<<<<<<
+ *             dst = &outbuf[0]
+ *         self._finish_decode(data, iv, dst, size, tail, final_iv)
+*/
+  __pyx_t_2 = (__pyx_v_size != 0);
+
+  if (__pyx_t_2) {
+
+
+    /* "ftea/_xtea.pyx":125
+ *             raise ValueError("output buffer is too small")
+ *         if size:
+ *             dst = &outbuf[0]             # <<<<<<<<<<<<<<
+ *         self._finish_decode(data, iv, dst, size, tail, final_iv)
+ *         return size
+*/
+    __pyx_t_6 = 0;
+    __pyx_v_dst = (&(*((uint8_t *) ( /* dim=0 */ ((char *) (((uint8_t *) __pyx_v_outbuf.data) + __pyx_t_6)) ))));
+
+    /* "ftea/_xtea.pyx":124
+ *         if outbuf.shape[0] < size:
+ *             raise ValueError("output buffer is too small")
+ *         if size:             # <<<<<<<<<<<<<<
+ *             dst = &outbuf[0]
+ *         self._finish_decode(data, iv, dst, size, tail, final_iv)
+*/
+  }
+
+  /* "ftea/_xtea.pyx":126
+ *         if size:
+ *             dst = &outbuf[0]
+ *         self._finish_decode(data, iv, dst, size, tail, final_iv)             # <<<<<<<<<<<<<<
+ *         return size
+*/
+  __pyx_f_4ftea_5_xtea_4XTEA__finish_decode(__pyx_v_self, __pyx_v_data, __pyx_v_iv, __pyx_v_dst, __pyx_v_size, __pyx_v_tail, __pyx_v_final_iv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 126, __pyx_L1_error)
+
+  /* "ftea/_xtea.pyx":127
+ *             dst = &outbuf[0]
+ *         self._finish_decode(data, iv, dst, size, tail, final_iv)
+ *         return size             # <<<<<<<<<<<<<<
 */
   {
 
-    __pyx_r = __pyx_v_ret;
+    __pyx_r = __pyx_v_size;
   }
   goto __pyx_L0;
 
-  /* "ftea/_xtea.pyx":33
- *         return ret
+  /* "ftea/_xtea.pyx":117
+ *         return result
  * 
  *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
 */
 
   /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_AddTraceback("ftea._xtea.XTEA.decode_into", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = 0;
   __pyx_L0:;
 
 
+
+
+
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
 /* Python wrapper */
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5decode_into(PyObject *__pyx_v_self, 
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_9decode_into(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_4decode_into, "XTEA.decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv) -> int");
-static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_5decode_into = {"decode_into", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_5decode_into, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_4decode_into};
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_5decode_into(PyObject *__pyx_v_self, 
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_8decode_into, "XTEA.decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv) -> int");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_9decode_into = {"decode_into", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_9decode_into, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_8decode_into};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_9decode_into(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -18891,46 +20596,46 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_outbuf,&__pyx_mstate_global->__pyx_n_u_iv,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 33, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 117, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 33, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 33, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 33, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "decode_into", 0) < (0)) __PYX_ERR(0, 33, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "decode_into", 0) < (0)) __PYX_ERR(0, 117, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 3; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("decode_into", 1, 3, 3, i); __PYX_ERR(0, 33, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("decode_into", 1, 3, 3, i); __PYX_ERR(0, 117, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 3)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 33, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 33, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 33, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 117, __pyx_L3_error)
     }
-    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 33, __pyx_L3_error)
-    __pyx_v_outbuf = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_outbuf.memview)) __PYX_ERR(0, 33, __pyx_L3_error)
-    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[2], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 33, __pyx_L3_error)
+    __pyx_v_data = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t__const__(values[0], 0); if (unlikely(!__pyx_v_data.memview)) __PYX_ERR(0, 117, __pyx_L3_error)
+    __pyx_v_outbuf = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[1], PyBUF_WRITABLE); if (unlikely(!__pyx_v_outbuf.memview)) __PYX_ERR(0, 117, __pyx_L3_error)
+    __pyx_v_iv = __Pyx_PyObject_to_MemoryviewSlice_dc_nn_uint8_t(values[2], PyBUF_WRITABLE); if (unlikely(!__pyx_v_iv.memview)) __PYX_ERR(0, 117, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("decode_into", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 33, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("decode_into", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 117, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -18944,7 +20649,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_4decode_into(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv);
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_8decode_into(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -18957,7 +20662,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv) {
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_8decode_into(struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_outbuf, __Pyx_memviewslice __pyx_v_iv) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
@@ -18966,11 +20671,11 @@ static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4decode_into(struct __pyx_obj_4ftea
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("decode_into", 0);
-  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 33, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_outbuf.memview)) { __Pyx_RaiseUnboundLocalError("outbuf"); __PYX_ERR(0, 33, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 33, __pyx_L1_error) }
-  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_decode_into(__pyx_v_self, __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv, 1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 33, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 33, __pyx_L1_error)
+  if (unlikely(!__pyx_v_data.memview)) { __Pyx_RaiseUnboundLocalError("data"); __PYX_ERR(0, 117, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_outbuf.memview)) { __Pyx_RaiseUnboundLocalError("outbuf"); __PYX_ERR(0, 117, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_iv.memview)) { __Pyx_RaiseUnboundLocalError("iv"); __PYX_ERR(0, 117, __pyx_L1_error) }
+  __pyx_t_1 = __pyx_f_4ftea_5_xtea_4XTEA_decode_into(__pyx_v_self, __pyx_v_data, __pyx_v_outbuf, __pyx_v_iv, 1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 117, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_From_int(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
 
   {
@@ -19002,16 +20707,16 @@ static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_4decode_into(struct __pyx_obj_4ftea
 */
 
 /* Python wrapper */
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_7__reduce_cython__(PyObject *__pyx_v_self, 
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_11__reduce_cython__(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_6__reduce_cython__, "XTEA.__reduce_cython__(self)");
-static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_7__reduce_cython__ = {"__reduce_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_7__reduce_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_6__reduce_cython__};
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_7__reduce_cython__(PyObject *__pyx_v_self, 
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_10__reduce_cython__, "XTEA.__reduce_cython__(self)");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_11__reduce_cython__ = {"__reduce_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_11__reduce_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_10__reduce_cython__};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_11__reduce_cython__(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -19037,14 +20742,14 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   const Py_ssize_t __pyx_kwds_len = unlikely(__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
   if (unlikely(__pyx_kwds_len < 0)) return NULL;
   if (unlikely(__pyx_kwds_len > 0)) {__Pyx_RejectKeywords("__reduce_cython__", __pyx_kwds); return NULL;}
-  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_6__reduce_cython__(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self));
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_10__reduce_cython__(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self));
 
   /* function exit code */
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_6__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self) {
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_10__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_lineno = 0;
@@ -19084,16 +20789,16 @@ static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_6__reduce_cython__(CYTHON_UNUSED st
 */
 
 /* Python wrapper */
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_9__setstate_cython__(PyObject *__pyx_v_self, 
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_13__setstate_cython__(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_8__setstate_cython__, "XTEA.__setstate_cython__(self, __pyx_state)");
-static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_9__setstate_cython__ = {"__setstate_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_9__setstate_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_8__setstate_cython__};
-static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_9__setstate_cython__(PyObject *__pyx_v_self, 
+PyDoc_STRVAR(__pyx_doc_4ftea_5_xtea_4XTEA_12__setstate_cython__, "XTEA.__setstate_cython__(self, __pyx_state)");
+static PyMethodDef __pyx_mdef_4ftea_5_xtea_4XTEA_13__setstate_cython__ = {"__setstate_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_13__setstate_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_12__setstate_cython__};
+static PyObject *__pyx_pw_4ftea_5_xtea_4XTEA_13__setstate_cython__(PyObject *__pyx_v_self, 
 #if CYTHON_VECTORCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -19159,7 +20864,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_8__setstate_cython__(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v___pyx_state);
+  __pyx_r = __pyx_pf_4ftea_5_xtea_4XTEA_12__setstate_cython__(((struct __pyx_obj_4ftea_5_xtea_XTEA *)__pyx_v_self), __pyx_v___pyx_state);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -19169,7 +20874,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_8__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state) {
+static PyObject *__pyx_pf_4ftea_5_xtea_4XTEA_12__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4ftea_5_xtea_XTEA *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_lineno = 0;
@@ -19305,8 +21010,8 @@ static void __pyx_tp_dealloc_4ftea_5_xtea_XTEA(PyObject *o) {
 }
 
 static PyMethodDef __pyx_methods_4ftea_5_xtea_XTEA[] = {
-  {"__reduce_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_7__reduce_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_6__reduce_cython__},
-  {"__setstate_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_9__setstate_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_8__setstate_cython__},
+  {"__reduce_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_11__reduce_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_10__reduce_cython__},
+  {"__setstate_cython__", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_4ftea_5_xtea_4XTEA_13__setstate_cython__, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_4ftea_5_xtea_4XTEA_12__setstate_cython__},
   {0, 0, 0, 0}
 };
 #if CYTHON_USE_TYPE_SPECS
@@ -20570,17 +22275,22 @@ static int __Pyx_modinit_Exttype___pyx_obj_4ftea_5_xtea_XTEA(__pyx_mstatetype *_
   __Pyx_RefNannySetupContext("__Pyx_modinit_Exttype___pyx_obj_4ftea_5_xtea_XTEA", 0);
   /*--- Exttype __pyx_obj_4ftea_5_xtea_XTEA ---*/
   __pyx_vtabptr_4ftea_5_xtea_XTEA = &__pyx_vtable_4ftea_5_xtea_XTEA;
+  __pyx_vtable_4ftea_5_xtea_XTEA._encode = (int (*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, uint8_t *, __Pyx_memviewslice, int))__pyx_f_4ftea_5_xtea_4XTEA__encode;
+  __pyx_vtable_4ftea_5_xtea_XTEA.encode = (PyObject *(*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch))__pyx_f_4ftea_5_xtea_4XTEA_encode;
   __pyx_vtable_4ftea_5_xtea_XTEA.encode_into = (int (*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch))__pyx_f_4ftea_5_xtea_4XTEA_encode_into;
+  __pyx_vtable_4ftea_5_xtea_XTEA._decode_tail = (int (*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, uint8_t *))__pyx_f_4ftea_5_xtea_4XTEA__decode_tail;
+  __pyx_vtable_4ftea_5_xtea_XTEA._finish_decode = (void (*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, uint8_t *, int, uint8_t *, uint8_t *))__pyx_f_4ftea_5_xtea_4XTEA__finish_decode;
+  __pyx_vtable_4ftea_5_xtea_XTEA.decode = (PyObject *(*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch))__pyx_f_4ftea_5_xtea_4XTEA_decode;
   __pyx_vtable_4ftea_5_xtea_XTEA.decode_into = (int (*)(struct __pyx_obj_4ftea_5_xtea_XTEA *, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, int __pyx_skip_dispatch))__pyx_f_4ftea_5_xtea_4XTEA_decode_into;
   #if CYTHON_USE_TYPE_SPECS
-  __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_4ftea_5_xtea_XTEA_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA)) __PYX_ERR(0, 18, __pyx_L1_error)
+  __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_4ftea_5_xtea_XTEA_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA)) __PYX_ERR(0, 32, __pyx_L1_error)
   #else
   __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA = &__pyx_type_4ftea_5_xtea_XTEA;
   #endif
   #if !CYTHON_COMPILING_IN_LIMITED_API
   #endif
   #if !CYTHON_USE_TYPE_SPECS
-  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 18, __pyx_L1_error)
+  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
   #endif
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount((PyObject*)__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA);
@@ -20590,9 +22300,9 @@ static int __Pyx_modinit_Exttype___pyx_obj_4ftea_5_xtea_XTEA(__pyx_mstatetype *_
     __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA->tp_getattro = PyObject_GenericGetAttr;
   }
   #endif
-  if (__Pyx_SetVtable(__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_vtabptr_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 18, __pyx_L1_error)
-  if (PyObject_SetAttr(__pyx_m, __pyx_mstate_global->__pyx_n_u_XTEA, (PyObject *) __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 18, __pyx_L1_error)
-  if (__Pyx_setup_reduce((PyObject *) __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 18, __pyx_L1_error)
+  if (__Pyx_SetVtable(__pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_vtabptr_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
+  if (PyObject_SetAttr(__pyx_m, __pyx_mstate_global->__pyx_n_u_XTEA, (PyObject *) __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
+  if (__Pyx_setup_reduce((PyObject *) __pyx_mstate->__pyx_ptype_4ftea_5_xtea_XTEA) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
   __Pyx_RefNannyFinishContext();
   return 0;
   __pyx_L1_error:;
@@ -20786,11 +22496,31 @@ static int __Pyx_modinit_Exttype___pyx_memoryviewslice_obj(__pyx_mstatetype *__p
 
 static int __Pyx_modinit_Type_import_code(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
   CYTHON_UNUSED_VAR(__pyx_mstate);
   __Pyx_RefNannySetupContext("__Pyx_modinit_Type_import_code", 0);
   /*--- Type import code ---*/
+  __pyx_t_1 = PyImport_ImportModule(__Pyx_BUILTIN_MODULE_NAME); if (unlikely(!__pyx_t_1)) __PYX_ERR(2, 9, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_mstate->__pyx_ptype_7cpython_4type_type = __Pyx_ImportType_3_3_2(__pyx_t_1, __Pyx_BUILTIN_MODULE_NAME, "type",
+  #if defined(PYPY_VERSION_NUM) && PYPY_VERSION_NUM < 0x050B0000
+  sizeof(PyTypeObject), __PYX_GET_STRUCT_ALIGNMENT_3_3_2(PyTypeObject),
+  #elif CYTHON_COMPILING_IN_LIMITED_API
+  0, 0,
+  #else
+  sizeof(PyHeapTypeObject), __PYX_GET_STRUCT_ALIGNMENT_3_3_2(PyHeapTypeObject),
+  #endif
+  __Pyx_ImportType_CheckSize_Warn_3_3_2); if (!__pyx_mstate->__pyx_ptype_7cpython_4type_type) __PYX_ERR(2, 9, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_RefNannyFinishContext();
   return 0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_RefNannyFinishContext();
+  return -1;
 }
 
 static int __Pyx_modinit_Variable_import_code(__pyx_mstatetype *__pyx_mstate) {
@@ -21096,7 +22826,7 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
   if (unlikely((__Pyx_modinit_Exttype___pyx_MemviewEnum_obj(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   if (unlikely((__Pyx_modinit_Exttype___pyx_memoryview_obj(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   if (unlikely((__Pyx_modinit_Exttype___pyx_memoryviewslice_obj(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
-  (void)__Pyx_modinit_Type_import_code(__pyx_mstate);
+  if (unlikely((__Pyx_modinit_Type_import_code(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   (void)__Pyx_modinit_Variable_import_code(__pyx_mstate);
   (void)__Pyx_modinit_Function_import_code(__pyx_mstate);
   if (__Pyx_InitAfterSharedUtility() < (0)) __PYX_ERR(0, 1, __pyx_L1_error)
@@ -21597,9 +23327,9 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
   /* "ftea/_xtea.pyx":12
  * 
  * 
- * cpdef inline int enclen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_enclen(l)
- * 
+ * cpdef inline int enclen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_1enclen, 0, __pyx_mstate_global->__pyx_n_u_enclen, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 12, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
@@ -21609,49 +23339,79 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_enclen, __pyx_t_4) < (0)) __PYX_ERR(0, 12, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "ftea/_xtea.pyx":15
- *     return xtea_enclen(l)
+  /* "ftea/_xtea.pyx":19
+ *     return xtea_enclen(<int>l)
  * 
- * cpdef inline int declen(int l):             # <<<<<<<<<<<<<<
- *     return xtea_declen(l)
- * 
+ * cpdef inline int declen(Py_ssize_t l) except -1:             # <<<<<<<<<<<<<<
+ *     if l < 0:
+ *         raise ValueError("length must be non-negative")
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_3declen, 0, __pyx_mstate_global->__pyx_n_u_declen, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 15, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_3declen, 0, __pyx_mstate_global->__pyx_n_u_declen, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 19, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_declen, __pyx_t_4) < (0)) __PYX_ERR(0, 15, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_declen, __pyx_t_4) < (0)) __PYX_ERR(0, 19, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "ftea/_xtea.pyx":27
- *         xtea_setkey(&self._tea, <const unsigned char*>&key[0])
+  /* "ftea/_xtea.pyx":54
+ *         return written
+ * 
+ *     cpdef bytes encode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
+*/
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_3encode, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_encode, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 54, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
+  #endif
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_encode, __pyx_t_4) < (0)) __PYX_ERR(0, 54, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+  /* "ftea/_xtea.pyx":61
+ *         return result
  * 
  *     cpdef inline int encode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *         check_iv(iv)
+ *         cdef int size = enclen(data.shape[0])
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_3encode_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_encode_into, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 27, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_5encode_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_encode_into, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_encode_into, __pyx_t_4) < (0)) __PYX_ERR(0, 27, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_encode_into, __pyx_t_4) < (0)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "ftea/_xtea.pyx":33
- *         return ret
+  /* "ftea/_xtea.pyx":108
+ *         memcpy(&iv[0], final_iv, 8)
  * 
- *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
- *         cdef int ret
- *         with nogil:
+ *     cpdef bytes decode(self, const uint8_t[::1] data, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_5decode_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_decode_into, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 33, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_7decode, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_decode, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_decode_into, __pyx_t_4) < (0)) __PYX_ERR(0, 33, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_decode, __pyx_t_4) < (0)) __PYX_ERR(0, 108, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+  /* "ftea/_xtea.pyx":117
+ *         return result
+ * 
+ *     cpdef inline int decode_into(self, const uint8_t[::1] data, uint8_t[::1] outbuf, uint8_t[::1] iv):             # <<<<<<<<<<<<<<
+ *         cdef uint8_t tail[8]
+ *         cdef uint8_t final_iv[8]
+*/
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_9decode_into, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA_decode_into, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 117, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
+  #endif
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_4ftea_5_xtea_XTEA, __pyx_mstate_global->__pyx_n_u_decode_into, __pyx_t_4) < (0)) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
   /* "(tree fragment)":1
@@ -21659,7 +23419,7 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
  * def __setstate_cython__(self, __pyx_state):
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_7__reduce_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA___reduce_cython, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(1, 1, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_11__reduce_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA___reduce_cython, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_4)) __PYX_ERR(1, 1, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
@@ -21673,7 +23433,7 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
  * def __setstate_cython__(self, __pyx_state):             # <<<<<<<<<<<<<<
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_9__setstate_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA___setstate_cython, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_4)) __PYX_ERR(1, 3, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_4ftea_5_xtea_4XTEA_13__setstate_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_XTEA___setstate_cython, NULL, __pyx_mstate_global->__pyx_n_u_ftea__xtea, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[7])); if (unlikely(!__pyx_t_4)) __PYX_ERR(1, 3, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
@@ -21684,7 +23444,7 @@ __Pyx_RefNannySetupContext("PyInit__xtea", 0);
   /* "ftea/_xtea.pyx":1
  * # cython: language_level=3             # <<<<<<<<<<<<<<
  * cimport cython
- * from cpython.mem cimport PyMem_Free, PyMem_Malloc
+ * from cpython.bytes cimport PyBytes_AS_STRING, PyBytes_FromStringAndSize
 */
   __pyx_t_4 = __Pyx_PyDict_NewPresized(0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 1, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
@@ -21855,41 +23615,41 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   int __pyx_clineno = 0;
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } str_length_index[] = {{6},{8},{15},{1},{2},{15},{23},{25},{32},{20},{22},{1},{1},{37},{45},{22},{179},{8},{15},{7},{6},{14},{2},{9},{50},{30},{37},{5},{8},{8},{15},{4},{22},{24},{16},{16},{20},{12},{9},{17},{8},{8},{12},{10},{8},{10},{8},{7},{14},{11},{10},{19},{14},{12},{10},{17},{13},{12},{12},{19},{8},{13},{3},{15},{18},{4},{1},{18},{5},{4},{6},{11},{15},{6},{6},{11},{9},{5},{5},{6},{7},{10},{2},{5},{5},{8},{2},{3},{1},{7},{4},{4},{4},{3},{6},{4},{3},{8},{4},{10},{5},{4},{5},{4},{4},{6},{6},{6},{6},{1}};
-    const struct { const unsigned int length: 7; } bytes_length_index[] = {{1},{9},{72},{14}};
+    const struct { const unsigned int length: 8; } str_length_index[] = {{6},{8},{15},{1},{2},{15},{23},{25},{32},{20},{22},{1},{1},{37},{45},{22},{179},{22},{22},{8},{46},{50},{15},{7},{6},{14},{2},{22},{9},{26},{28},{27},{50},{26},{42},{30},{37},{5},{8},{8},{15},{4},{22},{24},{11},{16},{11},{16},{20},{12},{9},{17},{8},{8},{12},{10},{8},{10},{8},{7},{14},{11},{10},{19},{14},{12},{10},{17},{13},{12},{12},{19},{8},{13},{3},{15},{18},{4},{1},{18},{5},{4},{6},{6},{11},{15},{6},{6},{11},{9},{5},{5},{6},{7},{10},{2},{5},{5},{8},{2},{3},{1},{7},{4},{4},{4},{3},{6},{4},{3},{8},{4},{10},{5},{4},{5},{4},{4},{6},{6},{6},{6},{1}};
+    const struct { const unsigned int length: 7; } bytes_length_index[] = {{1},{9},{71},{63},{90},{65},{52},{56}};
     #ifndef CYTHON_COMPRESS_STRINGS
       #define CYTHON_COMPRESS_STRINGS 90
     #endif
-    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (838 bytes) */
-static const char cstring[] = "x\332}T;\217\034E\020\306\222\003\304\3132B\"\355\210\005\3317\200d\t\004\226\321\351|H\027`\337\331\030!\007\327\352\351\256\231\355\273\236\352\331~\254g\210\034^\270\341\205\204\204\016\357\0478\234\360B~\nU3\273\353\305F\214\324\323\335\365\352\252\257\036B%\361M\047|y\006:=\3702\005\000Q\005U7\200\351\253\342\007q\377\027h|\350\177\263\360B\370J\334\327\036\223\255\263\317Q(4\302\330\300zo\223-n\0301\005k\300\354\010\013\037\376\227\377o\332V\362\301O\007\n\321\047\241b\2645\212\344E\000e\366<\272^4\243\223Kr\362\010\227\312Y#\032o\340\256\200\256%]25\3233~wV\371\220\202\302\331]Q\223\251\215p\234\253\026\350)\241:\033\305#\237@\2449\001s\320\247\271GA4\003\316\226\020T\002z\215\375#\253\201\205P\034\037\036\357\335\373\376\336\350m\000\2061\212\230K\355\310Q\210\014Z\231\255Kd=\365-\304B\034U\242\367Y \220_\024EKr\273\ni\016(\"$>\210\331\030\263J\326\243$u\213\365l\r\223]\002k\377\254\\\204B\031#I\016\264w\216y\036c\241JmlT\245\003@\376W\t\324\327\262\243\177\321\366]\255m\234\350\006=\205W\251\354\222\2202\200\311\032\244\024&\217\366\321\343\036\205\273\264\312\021W[\264I\312<*2[9\3475\241\"T\010\252\027F%U\374\007w\002\230\021\232r\033\213\375\247\007GG\207\316\3316\332\370\024\026\031P\003WY\361\246\340~\377\365p\237W\261uK\217\t\221rM%\224\"\201\363\026\335\020\014\006\244\305\344\307;Y\336\334\245<\356;Z\017)\177\362\021t\351\tTR\2561\246\250)B\316\302\233C\r\311&h\230`X\207\276*\243\346\275\336<N\237mZ*,>5\312\342\270{\223\335\310C\325L;\274\340\215\260\227z\016\372<\346f\272\255\255\360\221+d:el\255>\047\013\207\270\221[&\306\225m,\262r\033\263\233\204\275\203\321\226\000\035_\010\253\255+q\307\365w0\2242A\344Xl\224\332\007\237\251t\201\212i\223LY\346\252\242V\210=j\353\213\255H,U\004\255\035\035\tkIm\246\241T\372\\\373\214\211\013\203\362\342\000w\262c\306p\351\231i\372P\236\210?ek\047g@\000\214\235\007!\370P9UG\352\342F\245u/s]\027c][C\323\002:NX\234~\177\200]\236C\357h>\360p\340\241\300\030\320Li\350M\362\233bi\311\307\326\267\001j\033\251\251#\270""\2120Yw\304X\270l\2070\n\004\024\2641yZ!\353D)\"\325\334Rl@s$C\354\036\277\274q}\363\203\213;\253\223\227\373\177\177\374\311\365G\237\256\356\\\236\\\252\313\364\347w\177\315^\335~\365\305\325\215\253\317\256N_\177\373\372\341p|2\234<\033\236=\037\236\237\016\247f00\200\035\354\331p\346\006\327\014\r^\277\177\353b1\274\367\371jq}\363\303\213\037Wj\265\370\007x\3577\336";
-    PyObject *data = __Pyx_DecompressString(cstring, 838, 1);
+    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (1125 bytes) */
+static const char cstring[] = "x\332\215TMo\033E\030nDTRR\001\251P\005R\016c\250b>\232\205T%\215hUdB\"\"\3246!\250\342\266\032\317\274kO3;\263\236\017\327\313)G\037\367\270\307\034}\3641\307\374\204\034\3753\370\t\274\263k\273\371h\013\226\326;;\357\327\363>\357\007\241\216\3740 \272\375\n\230{\372\2653\000$1\264\223\202r\337D?\221\047\317 \325&\177)\3405\321\ty\302\264r\242\343\265\267\204*N\2700\301\356\352\265P3\201uFp\340\027\224\2116\357\225_\276\233k>\375y\233*\245\035\241\326\212\216\"N\023\003\224\257k%s\222V \373\010rO\365\251\024\234\244\232\303}\002\203\014m\321U\2235C\334f\242\2153T5\357\223\016\272\232)\333.\315\000C\021:\020\226<\327\016\210\353\"1\333\271\353jE\360\216\203\024m0\324\001F\013\370\320\253\tJ\212\354\357\354\257?\334zX\2415\020h\264\304\3726\223\010\024l \255\355\205t\350\335\345\031\330\210\354%$\327\236(@\\\230E\206z\027\r\\\027\024\261\340\302\2014\253\234\251\023Z\305h.T\2479\245I\364!X\357Ri!\372\353\317\235\026bd&\317\202*I\250\220\300\253[PWn)\3471\372\004&\262.\030\007\003G$\250\216\353\"[\0141U\010He\273\215\234\240T\244\302]\327N\275u\244\r\204\222L[Q\341I=\346\231I\010Io1-e\300\251\225\215h\233qai[\002\250\360\2378\240\337\307\003\374\217\262|\320abZ\210\375\337\267\017\277z\204\224p\216\251\n[ks\321\237G\203\001e\016k\260E\332\271\003{\004\3715\321\306f-\273\202Si\265\256\240C\003R\245\221\255\204\"\\\022\307\006\270g\020\307\204\373\212\322\240\210\025\356\013*Q\212\330\204\213c\355]\346\321\217O\022,<v\204\323\232\330\224J\031\300b%\377\007\207\276\312&\204@3\315\260\231\0105\206\346\204SG\243\267H\353\276\014\215U\217\204\215Z\207\333{{;R\212\314\n{\010=\217\345\2050\234\321\2339\ra\303\023\315ScU\037\307\361\364\026\233\313bO]\271\307\366\301\231\271p\214\021\270\256\2761\310LT\037+Q\034\357\347\003|~\305a\210\237cg\374\001I\034O\033\026\371D\356BK\2779t\300\t\007i\270\340\301\006\177\211W,\274;3H\370\023i\206S\032N)\025\252zk\356e%S4\255\337\360:\274\260yb\326\005vd}Z\177M\275\204c\030\267\372\344U&\330\021z\330Q3\275\276\013l\007\037=O\345\314\355""\254\025\25617\277\200A\370@\006\347P\354\005\350\327\230\215cl\304\220\213\2601\323\006\273H(\300i\230\2258\256\033\212\332\\1\241\243\271\212mS\013\214I<\"\3271\356,\006m\312\216\230\366\312\205v\301\022a\307\325\205\272P.^%\215\301\352\205\216\325B\255\272f\027*\007HC\265\314\300\030m\022I;\026\027cJ\335t=\206\361\214\252\361\0248\207\034\006\241l\266\376\373\033D\037\247N\342\312\r\3736\354\331\300\004\256\351\024c\"z\314(C\244\231\316\014\340\010\343\236\264 \023df:qUS\007?\310\224A\272 \263N\343c<\303\t\t\246>\303\014\0017\202\007;xq\2740Y\374h\370]qp\334\232,}Z,\024+\223\245\317\313\233%-\335\311\346he\324\230,-\0177\213\273E\257\374\240|P\036Ln\337)\276-[xX\372d\350\212\255r\243\334=iT\252\367F|\334x\267\233\325\363\325\037\307\007\343\344\0245n\017\177+Z\305\313\362\361\371\332\243q\357\364\326\331gg\225\303\336q\353\237\2337n}Q.\226\317\320jm\2748\336=\r\266e\353\3358\226\207\033\341\253Ql\226+e#8\177Q\241\272w\002\243\315\361\335q\357\275\236/\241\232\031\036\235o\374r\3268\333\230\254~y\2626Z\250\034\234\337\210Ft\262\370\341\261\031\336\301\210K\037\017_\225\013\345\312\245\233\024\355[\223\305\345\341\343\202\026\276l\375\207\315V\361\2408x\233\335\277\323\265$+";
+    PyObject *data = __Pyx_DecompressString(cstring, 1125, 1);
     #define __Pyx_DecompressString_LZSS_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (1112 bytes) */
-static const char cstring[] = "\377 at 0x o\377bject>(t\377ree frag\377ment).: \377<MemoryV\377iew of <\377contiguo\377us and d\263ir4\001\007\rin\021\005s\277trided\"\010 7or \004\031><(\tA\006\377>?Cannot\377 assign \377to read-\277only m\240\002v\376\242\000Invalid\377 mode, esxp\324\000|\000\047c\047t\001\377\047fortran\317\047, gH\000%\005sh\367ape\222\000 axi\377s Note t\375h\226 Cython\375 \021\000delibe\317ratek\000\320\001ct\373er!\001n PEPo-484\212\"re\303!\177s subcl\246\000\373es\261!built\375i\260\000ypes. \377If you n\311e\224 \303\000p\316\000%\tth\277en set\200\000e\373 \047\357\002ation\377_typing\047\366\355$iv\242\000o Fa\377lse.add_>\231 ecoll\305@+\000\377s.abcdis\277ableen\002\001f\277tea/_x\003\000.\177pyxgcis\022\003\377dno defa\377ult __re\377duce__ d\275u[\002non-\300@v\367ial\033\000cini\317t__uL\002\377!al\367loc\223  arr\377ay data.\360\013\020\333#\255a\212cs.AS\377CIIEllip\377sisSeque\327nce\342a.\347gXT\253EA\000\001.\216\006c\214B_Y_\017\004\243 st\221@_\013\n\375d\204 de_int\351o9\002W\000o\t\004__P\373yx\001\000Dict_\377NextRef_\331_\335$\363\000__\262B__\376\001\005getitem\362\r\001d0\001\027\000funcp\035\001\030\000w\003+\000imp\326`\3363\001main\003\002od\273ulM\002nam\002\003e\371wT\001\371 _chec\007ksuT\000\n\001?\004\025\001\340@\374\371 \037\001unpick6?\000En \005vt\311A\230\001\017qualO\005\251E\223.\303F\023ex\314\001\317`_\203\005\257&\346\000\276\263.__tes\342@_\377is_corou\317tine\312`\343E_b\377ufferasy\337ncio.\032\006sb?aseccl+\000\371 \377_traceba\177ckcount\225a.\225@len\223Hd\352\002d\000 \370\207\003\377@\035\000\250C\251He\376\000\365\205\002\377errorfla\377gsformatt\305\206\004\324\204\001.\323\204\002idi\\\000\365x\255As\000\002izei\377vkeylmem\370\231\207\001\221\207\001\213Andimo\323bj\330\000\311\000p\241\000po\377pregiste\377rselfsetd\213\205\004\225\207\002sE\000\345`rt\035\000\357psto\001\000ruc\371t\240@\334\000updat\377evaluesx\377O\200\001\330\004\n\210+\377\220Q\200A\340\r\016\330\377\014\022\220+\230Q\230a\377\230t\2407\250\047""\260\021\377\260&\270\001\270\024\270^\377\3101\310D\320PQ\320\377QU\320UZ\320Z^\377\320^d\320de\320e\377i\320ij\320jl\320\377lm\320mn\330\010\017\377\210q\320\000\027\220q\330\377\004\013\210;\220a\220q";
-    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 1112, 1454);
+    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (1488 bytes) */
+static const char cstring[] = "\377 at 0x o\377bject>(t\377ree frag\377ment).: \377<MemoryV\377iew of <\377contiguo\377us and d\263ir4\001\007\rin\021\005s\277trided\"\010 7or \004\031><(\tA\006\377>?Cannot\377 assign \377to read-\277only m\240\002v\376\242\000Invalid\377 mode, esxp\324\000|\000\047c\047t\001\377\047fortran\317\047, gH\000%\005sh\367ape\222\000 axi\377s Note t\375h\226 Cython\375 \021\000delibe\317ratek\000\320\001ct\373er!\001n PEPo-484\212\"re\303!\177s subcl\246\000\373es\261!built\375i\260\000ypes. \377If you n\311e\224 \303\000p\316\000%\tth\277en set\200\000e\373 \047\357\002ation\377_typing\047\366\355$iv\242\000o Fa\377lse.XTEA\177 decryp\047\001\177 failed\021\002{en\007\014add_\305 \377eciphert\377ext leng+th\253 c\221\000st\002M\002yC\246@\033\000imit\034\017\377must be \177a posit\214\001\273mu\345\000ple\246a8\317coll\321`\267\000s.\377abcdisab\357leen\002\001fte\357a/_x\003\000.py\357xgci\257DPKC\237S#7 p\241\000\350\000i\275s(\003div f\005e\357xact\357@8 b\177yteskey\n\016\34316\026\003\317\004\240\005non\357-neg\311 ven\355o\253 fa\254\000 __\377reduce__\347 du\316\"%\001tri\317vial\033\000\231\000it\177__outpu\355\000\347uff\366@\243`too\277 small\251\001e\305d\240\201!u\367\002\266\204\0014\000oc\376\312` array \037data.\013\020\222\204\003\344\205\001\376\301\205\003s.ASCII\377Ellipsis\257Sequ\334@e\231\206\001.\250\236\206\007\211a\215a.\322\006c\303\204\002_\371_\017\004\332`state9_\013\n\274`ode4\002\005\003\037_intoD\002\301`\023\005|\005\003\026\002__Pyx\001\000\277Dict_N\305`R\317ef__\252\204\004\315 __\366\377\204\002__\001\005geti\227tem\r\001d0\001\027\000f\207unc\035\001\030\000\215\003+\000i\357mpor\360 __m\367ain;\001modu\335lM\002nam\002\003ew\374T\001\272`_check\303suT\000\n\001?\004\025\001ty\371p\323@\037\001unpicmk?\000En \005vt\212\204\001\036\230\001qualO\005\203e\251.\366\235fex\314\001set_\360\203\005\305&\346\000\311.__te\375s\310\001is_cor~\303`ineabc\371E\373_b\314basync\367io.\032\006sbas\317eccl+\000\204@_t\377raceback\337count\253adeO""clen\256C\244Hd\360\002\214j\000\313\212\003en\"\001\271C\257He\374\204 \310\210\002errorf\377lagsform\323at\230\211\004\233\206\001.\232\206\002id\325ib\000x\263As\000\002iz\377eivkeylm\343em\354\211\001\344\211\001\221Andi\177mobjout\317\000\375p\247\000popreg\377istersel?fsetde\355\205\002\350\211\002}sE\000start\035\000\357psto\001\000ruc\371t\246@\342\000updat\377evaluesx\377O\200\001\330\004\n\210+\377\220Q\200A\330\010\020\220\377\001\220\021\330\010\030\230\006\377\230a\230t\2406\250\021\377\250!\330\010\013\2106\220\377\026\220q\230\003\2302\230\377Q\330\014\022\220*\230A\376\006\000\010\017\210t\2208\230\3371\230F\240!&\002$\250\367d\260!-\027\034\320\0345\337\260Q\260f\270f\000\014\210\377H\220A\220V\230;\320\377&7\260q\270\t\300\024\367\300Q\330N\000q\200A\360\377\006\000\t\031\230\004\230M~z\000&\260\004\260F\270\200\000w\034\230An\027\013\2101\222\001\277!\2206\230\021\230\255\000\014\373\210O\221\002$\240e\2506\217\260\026\260q=\032\211\n1\005k\377\3201B\300!\3001\330\277\034\"\240&\250\001\226\002\320\377\000.\250a\330\004\007\200\367r\210\022o\000\010\016\210j\257\230\001\230\021\005\nm\214 A\377\330\004\013\210;\220a\220\367u\230A\025\0348\2202\220\006\365\000\016\210(\r";
+    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 1488, 2104);
     #define __Pyx_DecompressString_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (1454 bytes) */
-static const char bytes[] = " at 0x object>(tree fragment).: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewInvalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.add_notecollections.abcdisableenableftea/_xtea.pyxgcisenabledno default __reduce__ due to non-trivial __cinit__unable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisSequenceView.MemoryViewXTEAXTEA.__reduce_cython__XTEA.__setstate_cython__XTEA.decode_intoXTEA.encode_into__Pyx_PyDict_NextRef__annotate____class____class_getitem____dict____func____getstate____import____main____module____name____new____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test___is_coroutineabcallocate_bufferasyncio.coroutinesbaseccline_in_tracebackcountdatadeclendecode_intodtype_is_objectenclenencodeencode_intoenumerateerrorflagsformatfortranftea._xteaidindexitemsitemsizeivkeylmemviewmodenamendimobjoutbufpackpopregisterselfsetdefaultshapesizestartstepstopstructunpackupdatevaluesxO\200\001\330\004\n\210+\220Q\200A\340\r\016\330\014\022\220+\230Q\230a\230t\2407\250\047\260\021\260&\270\001\270\024\270^\3101\310D\320PQ\320QU\320UZ\320Z^\320^d\320de\320ei\320ij\320jl\320lm\320mn\330\010\017\210q\320\000\027\220q\330\004\013\210;\220a\220q";
+    #else /* compression: none (2104 bytes) */
+static const char bytes[] = " at 0x object>(tree fragment).: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewInvalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.XTEA decryption failedXTEA encryption failedadd_noteciphertext length exceeds the XTEA C int limitciphertext length must be a positive multiple of 8collections.abcdisableenableftea/_xtea.pyxgcinvalid PKCS#7 paddingisenablediv must be exactly 8 byteskey must be exactly 16 byteslength must be non-negativeno default __reduce__ due to non-trivial __cinit__output buffer is too smallpadded length exceeds the XTEA C int limitunable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisSequenceView.MemoryViewXTEAXTEA.__reduce_cython__XTEA.__setstate_cython__XTEA.decodeXTEA.decode_intoXTEA.encodeXTEA.encode_into__Pyx_PyDict_NextRef__annotate____class____class_getitem____dict____func____getstate____import____main____module____name____new____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test___is_coroutineabcallocate_bufferasyncio.coroutinesbaseccline_in_tracebackcountdatadeclendecodedecode_intodtype_is_objectenclenencodeencode_intoenumerateerrorflagsformatfortranftea._xteaidindexitemsitemsizeivkeylmemviewmodenamendimobjoutbufpackpopregisterselfsetdefaultshapesizestartstepstopstructunpackupdatevaluesxO\200\001\330\004\n\210+\220Q\200A\330\010\020\220\001\220\021\330\010\030\230\006\230a\230t\2406\250\021\250!\330\010\013\2106\220\026\220q\230\003\2302\230Q\330\014\022\220*\230A\230Q\330\010\017\210t\2208\2301\230F\240!\2406\250\021\250$\250d\260!\200A\330\010\020\220\001\220\021""\330\010\030\230\006\230a\230t\2406\250\021\250!\330\010\034\320\0345\260Q\260f\270A\330\010\014\210H\220A\220V\230;\320&7\260q\270\t\300\024\300Q\330\010\017\210q\200A\360\006\000\t\031\230\004\230M\250\021\250&\260\004\260F\270!\330\010\034\230A\330\010\013\2106\220\026\220q\230\003\2302\230Q\330\014\022\220*\230A\230Q\330\010\013\2101\330\014\022\220!\2206\230\021\230!\330\010\014\210O\2301\230F\240$\240e\2506\260\026\260q\330\010\017\210q\200A\360\006\000\t\031\230\004\230M\250\021\250&\260\004\260F\270!\330\010\034\320\0345\260Q\260f\270A\330\010\014\210O\2301\230F\240$\240k\3201B\300!\3001\330\034\"\240&\250\001\330\010\017\210q\320\000.\250a\330\004\007\200r\210\022\2101\330\010\016\210j\230\001\230\021\330\004\007\200r\210\022\2101\330\010\016\210m\2301\230A\330\004\013\210;\220a\220u\230A\320\000.\250a\330\004\007\200r\210\022\2101\330\010\016\210j\230\001\230\021\330\004\007\200r\210\022\2108\2202\220Q\330\010\016\210m\2301\230A\330\004\013\210;\220a\220u\230A";
     PyObject *data = NULL;
     #define __Pyx_DecompressString_UNUSED
     #define __Pyx_DecompressString_LZSS_UNUSED
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 110; i++) {
+    for (int i = 0; i < 123; i++) {
       Py_ssize_t bytes_length = str_length_index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
-      if (likely(string) && i >= 27) PyUnicode_InternInPlace(&string);
+      if (likely(string) && i >= 37) PyUnicode_InternInPlace(&string);
       if (unlikely(!string)) {
         Py_XDECREF(data);
         __PYX_ERR(0, 1, __pyx_L1_error)
@@ -21897,8 +23657,8 @@ static const char bytes[] = " at 0x object>(tree fragment).: <MemoryView of <con
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 110; i < 114; i++) {
-      Py_ssize_t bytes_length = bytes_length_index[i-110].length;
+    for (int i = 123; i < 131; i++) {
+      Py_ssize_t bytes_length = bytes_length_index[i-123].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
       pos += bytes_length;
@@ -21908,15 +23668,15 @@ static const char bytes[] = " at 0x object>(tree fragment).: <MemoryView of <con
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 114; i++) {
+    for (Py_ssize_t i = 0; i < 131; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 110;
-      for (Py_ssize_t i=0; i<4; ++i) {
+      PyObject **table = stringtab + 123;
+      for (Py_ssize_t i=0; i<8; ++i) {
         #if PY_VERSION_HEX >= 0x030F0000
         PyUnstable_SetImmortal(table[i]);
         #elif CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
@@ -21983,7 +23743,7 @@ typedef struct {
     unsigned int num_kwonly_args : 1;
     unsigned int nlocals : 3;
     unsigned int flags : 10;
-    unsigned int first_line : 6;
+    unsigned int first_line : 7;
 } __Pyx_PyCode_New_function_description;
 #ifdef __cplusplus
 } /* anonymous namespace */
@@ -22005,32 +23765,42 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   {
     const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 12};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_l};
-    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_enclen, __pyx_mstate->__pyx_kp_b_iso88591_q_aq, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_enclen, __pyx_mstate->__pyx_kp_b_iso88591_a_r_1_j_r_82Q_m1A_auA, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 15};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 19};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_l};
-    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_declen, __pyx_mstate->__pyx_kp_b_iso88591_q_aq, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_declen, __pyx_mstate->__pyx_kp_b_iso88591_a_r_1_j_r_1_m1A_auA, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 27};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_outbuf, __pyx_mstate->__pyx_n_u_iv};
-    __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_encode_into, __pyx_mstate->__pyx_kp_b_iso88591_A_Qat7_1DPQQUUZZ_ddeeiijjllmmn_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {3, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 54};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_iv};
+    __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_encode, __pyx_mstate->__pyx_kp_b_iso88591_A_at6_5QfA_HAV_7q_Q_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 33};
+    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 61};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_outbuf, __pyx_mstate->__pyx_n_u_iv};
-    __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_decode_into, __pyx_mstate->__pyx_kp_b_iso88591_A_Qat7_1DPQQUUZZ_ddeeiijjllmmn_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_encode_into, __pyx_mstate->__pyx_kp_b_iso88591_A_at6_6_q_2Q_AQ_t81F_6_d, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {3, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 108};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_iv};
+    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_decode, __pyx_mstate->__pyx_kp_b_iso88591_A_M_F_5QfA_O1F_k1B_1_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 117};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_outbuf, __pyx_mstate->__pyx_n_u_iv};
+    __pyx_mstate_global->__pyx_codeobj_tab[5] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_ftea__xtea_pyx, __pyx_mstate->__pyx_n_u_decode_into, __pyx_mstate->__pyx_kp_b_iso88591_A_M_F_A_6_q_2Q_AQ_1_6_O1F_e6_q_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[5])) goto bad;
   }
   {
     const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 1};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self};
-    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_tree_fragment, __pyx_mstate->__pyx_n_u_reduce_cython, __pyx_mstate->__pyx_kp_b_iso88591_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[6] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_tree_fragment, __pyx_mstate->__pyx_n_u_reduce_cython, __pyx_mstate->__pyx_kp_b_iso88591_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[6])) goto bad;
   }
   {
     const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 3};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_pyx_state};
-    __pyx_mstate_global->__pyx_codeobj_tab[5] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_tree_fragment, __pyx_mstate->__pyx_n_u_setstate_cython, __pyx_mstate->__pyx_kp_b_iso88591_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[5])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[7] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_tree_fragment, __pyx_mstate->__pyx_n_u_setstate_cython, __pyx_mstate->__pyx_kp_b_iso88591_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[7])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -26127,6 +27897,89 @@ int __Pyx_ApplySequenceOrMappingFlag(PyTypeObject *tp, int is_sequence) {
 }
 #endif
 
+/* TypeImport */
+#ifndef __PYX_HAVE_RT_ImportType_3_3_2
+#define __PYX_HAVE_RT_ImportType_3_3_2
+static PyTypeObject *__Pyx_ImportType_3_3_2(PyObject *module, const char *module_name, const char *class_name,
+    size_t size, size_t alignment, enum __Pyx_ImportType_CheckSize_3_3_2 check_size)
+{
+    PyObject *result = 0;
+    Py_ssize_t basicsize;
+    Py_ssize_t itemsize;
+#if defined(Py_LIMITED_API) || (defined(CYTHON_COMPILING_IN_LIMITED_API) && CYTHON_COMPILING_IN_LIMITED_API)
+    PyObject *py_basicsize;
+    PyObject *py_itemsize;
+#endif
+    result = PyObject_GetAttrString(module, class_name);
+    if (!result)
+        goto bad;
+    if (!PyType_Check(result)) {
+        PyErr_Format(PyExc_TypeError,
+            "%.200s.%.200s is not a type object",
+            module_name, class_name);
+        goto bad;
+    }
+#if !( defined(Py_LIMITED_API) || (defined(CYTHON_COMPILING_IN_LIMITED_API) && CYTHON_COMPILING_IN_LIMITED_API) )
+    basicsize = ((PyTypeObject *)result)->tp_basicsize;
+    itemsize = ((PyTypeObject *)result)->tp_itemsize;
+#else
+    if (size == 0) {
+        return (PyTypeObject *)result;
+    }
+    py_basicsize = PyObject_GetAttrString(result, "__basicsize__");
+    if (!py_basicsize)
+        goto bad;
+    basicsize = PyLong_AsSsize_t(py_basicsize);
+    Py_DECREF(py_basicsize);
+    py_basicsize = 0;
+    if (basicsize == (Py_ssize_t)-1 && PyErr_Occurred())
+        goto bad;
+    py_itemsize = PyObject_GetAttrString(result, "__itemsize__");
+    if (!py_itemsize)
+        goto bad;
+    itemsize = PyLong_AsSsize_t(py_itemsize);
+    Py_DECREF(py_itemsize);
+    py_itemsize = 0;
+    if (itemsize == (Py_ssize_t)-1 && PyErr_Occurred())
+        goto bad;
+#endif
+    if (itemsize) {
+        if (size % alignment) {
+            alignment = size % alignment;
+        }
+        if (itemsize < (Py_ssize_t)alignment)
+            itemsize = (Py_ssize_t)alignment;
+    }
+    if ((size_t)(basicsize + itemsize) < size) {
+        PyErr_Format(PyExc_ValueError,
+            "%.200s.%.200s size changed, may indicate binary incompatibility. "
+            "Expected %zd from C header, got %zd from PyObject",
+            module_name, class_name, size, basicsize+itemsize);
+        goto bad;
+    }
+    if (check_size == __Pyx_ImportType_CheckSize_Error_3_3_2 &&
+            ((size_t)basicsize > size || (size_t)(basicsize + itemsize) < size)) {
+        PyErr_Format(PyExc_ValueError,
+            "%.200s.%.200s size changed, may indicate binary incompatibility. "
+            "Expected %zd from C header, got %zd-%zd from PyObject",
+            module_name, class_name, size, basicsize, basicsize+itemsize);
+        goto bad;
+    }
+    else if (check_size == __Pyx_ImportType_CheckSize_Warn_3_3_2 && (size_t)basicsize > size) {
+        if (PyErr_WarnFormat(NULL, 0,
+                "%.200s.%.200s size changed, may indicate binary incompatibility. "
+                "Expected %zd from C header, got %zd from PyObject",
+                module_name, class_name, size, basicsize) < 0) {
+            goto bad;
+        }
+    }
+    return (PyTypeObject *)result;
+bad:
+    Py_XDECREF(result);
+    return NULL;
+}
+#endif
+
 /* dict_setdefault (used by FetchCommonType) */
 static CYTHON_INLINE PyObject *__Pyx_PyDict_SetDefault(PyObject *d, PyObject *key, PyObject *default_value) {
     PyObject* value;
@@ -28194,28 +30047,6 @@ static CYTHON_INLINE int __pyx_memoryview_slice_memviewslice(
     return 0;
 }
 
-/* CIntFromPyVerify */
-#define __PYX_VERIFY_RETURN_INT(target_type, func_type, func_value)\
-    __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 0)
-#define __PYX_VERIFY_RETURN_INT_EXC(target_type, func_type, func_value)\
-    __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 1)
-#define __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, exc)\
-    {\
-        func_type value = func_value;\
-        if (sizeof(target_type) < sizeof(func_type)) {\
-            if (unlikely(value != (func_type) (target_type) value)) {\
-                func_type zero = 0;\
-                if (exc && unlikely(value == (func_type)-1 && PyErr_Occurred()))\
-                    return (target_type) -1;\
-                if (is_unsigned && unlikely(value < zero))\
-                    goto raise_neg_overflow;\
-                else\
-                    goto raise_overflow;\
-            }\
-        }\
-        return (target_type) value;\
-    }
-
 /* IsLittleEndian (used by BufferFormatCheck) */
 static CYTHON_INLINE int __Pyx_Is_Little_Endian(void)
 {
@@ -28996,6 +30827,28 @@ __pyx_fail:
     return result;
 }
 
+/* CIntFromPyVerify */
+#define __PYX_VERIFY_RETURN_INT(target_type, func_type, func_value)\
+    __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 0)
+#define __PYX_VERIFY_RETURN_INT_EXC(target_type, func_type, func_value)\
+    __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 1)
+#define __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, exc)\
+    {\
+        func_type value = func_value;\
+        if (sizeof(target_type) < sizeof(func_type)) {\
+            if (unlikely(value != (func_type) (target_type) value)) {\
+                func_type zero = 0;\
+                if (exc && unlikely(value == (func_type)-1 && PyErr_Occurred()))\
+                    return (target_type) -1;\
+                if (is_unsigned && unlikely(value < zero))\
+                    goto raise_neg_overflow;\
+                else\
+                    goto raise_overflow;\
+            }\
+        }\
+        return (target_type) value;\
+    }
+
 /* MemviewSliceCopy */
 static __Pyx_memviewslice
 __pyx_memoryview_copy_new_contig(const __Pyx_memviewslice *from_mvs,
@@ -29064,6 +30917,212 @@ no_fail:
     __Pyx_XDECREF((PyObject *) array_obj);
     __Pyx_RefNannyFinishContext();
     return new_mvs;
+}
+
+/* PyObjectVectorcallKwds (used by PyObjectVectorcallMethodKwds) */
+#if CYTHON_VECTORCALL
+CYTHON_UNUSED static int __Pyx_CheckVectorcallKwarg(PyObject *kwnames, Py_ssize_t i) {
+    PyObject *key = __Pyx_PyTuple_GET_ITEM(kwnames, i);
+#if !CYTHON_ASSUME_SAFE_MACROS
+    if (unlikely(!key)) return -1;
+#endif
+    if (unlikely(!PyUnicode_Check(key))) {
+        PyErr_SetString(PyExc_TypeError, "keywords must be strings");
+        return -1;
+    }
+    return 0;
+}
+#else
+CYTHON_UNUSED static PyObject *__Pyx_MakeKwargDict(PyObject **keys, PyObject **values, Py_ssize_t n) {
+    PyObject *out = PyDict_New();
+    if (unlikely(!out)) return NULL;
+    for (Py_ssize_t i=0; i<n; ++i) {
+        if (unlikely(PyDict_SetItem(out, keys[i], values[i]) < 0)) {
+            Py_DECREF(out);
+            return NULL;
+        }
+    }
+    return out;
+}
+CYTHON_UNUSED static int __Pyx_CheckVectorcallKwarg(PyObject **kwnames, Py_ssize_t i) {
+    PyObject *key = kwnames[i];
+    if (unlikely(!PyUnicode_Check(key))) {
+        PyErr_SetString(PyExc_TypeError, "keywords must be strings");
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+/* PyObjectVectorcallMethodKwds (used by CIntToPy) */
+#if !CYTHON_VECTORCALL
+static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames) {
+    PyObject *result;
+    PyObject *obj = PyObject_GetAttr(args[0], name);
+    if (unlikely(!obj))
+        return NULL;
+    result = __Pyx_Object_VectorcallKwds(obj, args+1, nargsf-1, kwnames);
+    Py_DECREF(obj);
+    return result;
+}
+#endif
+
+/* CIntToPy */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wconversion"
+#endif
+    const int neg_one = (int) -1, const_zero = (int) 0;
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic pop
+#endif
+    const int is_unsigned = neg_one > const_zero;
+    if (is_unsigned) {
+        if (sizeof(int) < sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(int) <= sizeof(unsigned long)) {
+            return PyLong_FromUnsignedLong((unsigned long) value);
+#if !CYTHON_COMPILING_IN_PYPY
+        } else if (sizeof(int) <= sizeof(unsigned PY_LONG_LONG)) {
+            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
+#endif
+        }
+    } else {
+        if (sizeof(int) <= sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(int) <= sizeof(PY_LONG_LONG)) {
+            return PyLong_FromLongLong((PY_LONG_LONG) value);
+        }
+    }
+    {
+        unsigned char *bytes = (unsigned char *)&value;
+#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
+        if (is_unsigned) {
+            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
+        } else {
+            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
+        }
+#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        return _PyLong_FromByteArray(bytes, sizeof(int),
+                                     little, !is_unsigned);
+#else
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        PyObject *result = NULL, *kwds = NULL;
+        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
+        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int));
+        if (!py_bytes) goto limited_bad;
+        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
+        if (!from_bytes_str) goto limited_bad;
+        order_str = PyUnicode_FromString(little ? "little" : "big");
+        if (!order_str) goto limited_bad;
+        {
+            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
+            if (!is_unsigned) {
+                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
+                if (!signed_str) goto limited_bad;
+#if CYTHON_VECTORCALL
+                kwds = PyTuple_Pack(1, signed_str);
+#else
+                {
+                    PyObject *keys[] = {signed_str};
+                    PyObject *values[] = {Py_True};
+                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
+                }
+#endif
+                Py_DECREF(signed_str);
+                if (unlikely(!kwds)) goto limited_bad;
+            }
+            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
+        }
+        limited_bad:
+        Py_XDECREF(kwds);
+        Py_XDECREF(order_str);
+        Py_XDECREF(py_bytes);
+        Py_XDECREF(from_bytes_str);
+        return result;
+#endif
+    }
+}
+
+/* CIntToPy */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wconversion"
+#endif
+    const long neg_one = (long) -1, const_zero = (long) 0;
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic pop
+#endif
+    const int is_unsigned = neg_one > const_zero;
+    if (is_unsigned) {
+        if (sizeof(long) < sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(long) <= sizeof(unsigned long)) {
+            return PyLong_FromUnsignedLong((unsigned long) value);
+#if !CYTHON_COMPILING_IN_PYPY
+        } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
+            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
+#endif
+        }
+    } else {
+        if (sizeof(long) <= sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
+            return PyLong_FromLongLong((PY_LONG_LONG) value);
+        }
+    }
+    {
+        unsigned char *bytes = (unsigned char *)&value;
+#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
+        if (is_unsigned) {
+            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
+        } else {
+            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
+        }
+#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        return _PyLong_FromByteArray(bytes, sizeof(long),
+                                     little, !is_unsigned);
+#else
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        PyObject *result = NULL, *kwds = NULL;
+        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
+        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
+        if (!py_bytes) goto limited_bad;
+        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
+        if (!from_bytes_str) goto limited_bad;
+        order_str = PyUnicode_FromString(little ? "little" : "big");
+        if (!order_str) goto limited_bad;
+        {
+            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
+            if (!is_unsigned) {
+                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
+                if (!signed_str) goto limited_bad;
+#if CYTHON_VECTORCALL
+                kwds = PyTuple_Pack(1, signed_str);
+#else
+                {
+                    PyObject *keys[] = {signed_str};
+                    PyObject *values[] = {Py_True};
+                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
+                }
+#endif
+                Py_DECREF(signed_str);
+                if (unlikely(!kwds)) goto limited_bad;
+            }
+            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
+        }
+        limited_bad:
+        Py_XDECREF(kwds);
+        Py_XDECREF(order_str);
+        Py_XDECREF(py_bytes);
+        Py_XDECREF(from_bytes_str);
+        return result;
+#endif
+    }
 }
 
 /* CIntFromPy */
@@ -29364,133 +31423,6 @@ static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *x) {
         return __Pyx_PyLong___Pyx_PyLong_As_int(x);
     } else {
         return __Pyx_NonPyLong___Pyx_PyLong_As_int(x);
-    }
-}
-
-/* PyObjectVectorcallKwds (used by PyObjectVectorcallMethodKwds) */
-#if CYTHON_VECTORCALL
-CYTHON_UNUSED static int __Pyx_CheckVectorcallKwarg(PyObject *kwnames, Py_ssize_t i) {
-    PyObject *key = __Pyx_PyTuple_GET_ITEM(kwnames, i);
-#if !CYTHON_ASSUME_SAFE_MACROS
-    if (unlikely(!key)) return -1;
-#endif
-    if (unlikely(!PyUnicode_Check(key))) {
-        PyErr_SetString(PyExc_TypeError, "keywords must be strings");
-        return -1;
-    }
-    return 0;
-}
-#else
-CYTHON_UNUSED static PyObject *__Pyx_MakeKwargDict(PyObject **keys, PyObject **values, Py_ssize_t n) {
-    PyObject *out = PyDict_New();
-    if (unlikely(!out)) return NULL;
-    for (Py_ssize_t i=0; i<n; ++i) {
-        if (unlikely(PyDict_SetItem(out, keys[i], values[i]) < 0)) {
-            Py_DECREF(out);
-            return NULL;
-        }
-    }
-    return out;
-}
-CYTHON_UNUSED static int __Pyx_CheckVectorcallKwarg(PyObject **kwnames, Py_ssize_t i) {
-    PyObject *key = kwnames[i];
-    if (unlikely(!PyUnicode_Check(key))) {
-        PyErr_SetString(PyExc_TypeError, "keywords must be strings");
-        return -1;
-    }
-    return 0;
-}
-#endif
-
-/* PyObjectVectorcallMethodKwds (used by CIntToPy) */
-#if !CYTHON_VECTORCALL
-static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames) {
-    PyObject *result;
-    PyObject *obj = PyObject_GetAttr(args[0], name);
-    if (unlikely(!obj))
-        return NULL;
-    result = __Pyx_Object_VectorcallKwds(obj, args+1, nargsf-1, kwnames);
-    Py_DECREF(obj);
-    return result;
-}
-#endif
-
-/* CIntToPy */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wconversion"
-#endif
-    const int neg_one = (int) -1, const_zero = (int) 0;
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic pop
-#endif
-    const int is_unsigned = neg_one > const_zero;
-    if (is_unsigned) {
-        if (sizeof(int) < sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(int) <= sizeof(unsigned long)) {
-            return PyLong_FromUnsignedLong((unsigned long) value);
-#if !CYTHON_COMPILING_IN_PYPY
-        } else if (sizeof(int) <= sizeof(unsigned PY_LONG_LONG)) {
-            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
-#endif
-        }
-    } else {
-        if (sizeof(int) <= sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(int) <= sizeof(PY_LONG_LONG)) {
-            return PyLong_FromLongLong((PY_LONG_LONG) value);
-        }
-    }
-    {
-        unsigned char *bytes = (unsigned char *)&value;
-#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
-        if (is_unsigned) {
-            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
-        } else {
-            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
-        }
-#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        return _PyLong_FromByteArray(bytes, sizeof(int),
-                                     little, !is_unsigned);
-#else
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        PyObject *result = NULL, *kwds = NULL;
-        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
-        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(int));
-        if (!py_bytes) goto limited_bad;
-        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
-        if (!from_bytes_str) goto limited_bad;
-        order_str = PyUnicode_FromString(little ? "little" : "big");
-        if (!order_str) goto limited_bad;
-        {
-            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
-            if (!is_unsigned) {
-                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
-                if (!signed_str) goto limited_bad;
-#if CYTHON_VECTORCALL
-                kwds = PyTuple_Pack(1, signed_str);
-#else
-                {
-                    PyObject *keys[] = {signed_str};
-                    PyObject *values[] = {Py_True};
-                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
-                }
-#endif
-                Py_DECREF(signed_str);
-                if (unlikely(!kwds)) goto limited_bad;
-            }
-            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
-        }
-        limited_bad:
-        Py_XDECREF(kwds);
-        Py_XDECREF(order_str);
-        Py_XDECREF(py_bytes);
-        Py_XDECREF(from_bytes_str);
-        return result;
-#endif
     }
 }
 
@@ -29886,85 +31818,6 @@ static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *x) {
         return __Pyx_PyLong___Pyx_PyLong_As_long(x);
     } else {
         return __Pyx_NonPyLong___Pyx_PyLong_As_long(x);
-    }
-}
-
-/* CIntToPy */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wconversion"
-#endif
-    const long neg_one = (long) -1, const_zero = (long) 0;
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic pop
-#endif
-    const int is_unsigned = neg_one > const_zero;
-    if (is_unsigned) {
-        if (sizeof(long) < sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(long) <= sizeof(unsigned long)) {
-            return PyLong_FromUnsignedLong((unsigned long) value);
-#if !CYTHON_COMPILING_IN_PYPY
-        } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
-            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
-#endif
-        }
-    } else {
-        if (sizeof(long) <= sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
-            return PyLong_FromLongLong((PY_LONG_LONG) value);
-        }
-    }
-    {
-        unsigned char *bytes = (unsigned char *)&value;
-#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
-        if (is_unsigned) {
-            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
-        } else {
-            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
-        }
-#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        return _PyLong_FromByteArray(bytes, sizeof(long),
-                                     little, !is_unsigned);
-#else
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        PyObject *result = NULL, *kwds = NULL;
-        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
-        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
-        if (!py_bytes) goto limited_bad;
-        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
-        if (!from_bytes_str) goto limited_bad;
-        order_str = PyUnicode_FromString(little ? "little" : "big");
-        if (!order_str) goto limited_bad;
-        {
-            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
-            if (!is_unsigned) {
-                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
-                if (!signed_str) goto limited_bad;
-#if CYTHON_VECTORCALL
-                kwds = PyTuple_Pack(1, signed_str);
-#else
-                {
-                    PyObject *keys[] = {signed_str};
-                    PyObject *values[] = {Py_True};
-                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
-                }
-#endif
-                Py_DECREF(signed_str);
-                if (unlikely(!kwds)) goto limited_bad;
-            }
-            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
-        }
-        limited_bad:
-        Py_XDECREF(kwds);
-        Py_XDECREF(order_str);
-        Py_XDECREF(py_bytes);
-        Py_XDECREF(from_bytes_str);
-        return result;
-#endif
     }
 }
 
