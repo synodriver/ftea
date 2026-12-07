@@ -27,8 +27,6 @@ cdef class TEA:
             char* buffer
         if SHOULD_SWAP:  # small endian
             bt = PyBytes_FromStringAndSize(NULL, 16)
-            if <PyObject*>bt == NULL:
-                raise MemoryError
             buffer = PyBytes_AS_STRING(bt)
             (<uint32_t *>buffer)[0] = swap_uint32((<uint32_t *> self._key)[0])
             (<uint32_t *>buffer)[1] = swap_uint32((<uint32_t *> self._key)[1])
@@ -37,8 +35,6 @@ cdef class TEA:
             return bt
         else:
             bt =  PyBytes_FromStringAndSize(<char*>self._key, 16)
-            if <PyObject*>bt == NULL:
-                raise MemoryError
             return bt
 
     @key.setter
@@ -59,8 +55,6 @@ cdef class TEA:
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t>out_len)
             int64_t buffer_updated
             uint8_t* buffer_ptr
-        if <PyObject*>buffer == NULL:
-            raise MemoryError
         buffer_ptr = <uint8_t*>PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_encrypt_qq(<uint32_t*>self._key, <const uint8_t *>&text[0],src_len, buffer_ptr, out_len)
@@ -91,8 +85,6 @@ cdef class TEA:
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t> out_len)
             int64_t buffer_updated
             uint8_t* buffer_ptr
-        if <PyObject*>buffer == NULL:
-            raise MemoryError
         buffer_ptr = <uint8_t*>PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_encrypt(<uint32_t *> self._key, <uint32_t *> &sumtable[0],<const uint8_t *> &text[0], src_len, buffer_ptr, out_len)
@@ -124,8 +116,6 @@ cdef class TEA:
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t> out_len)
             int64_t buffer_updated
             uint8_t *buffer_ptr
-        if <PyObject*>buffer == NULL:
-            raise MemoryError
         buffer_ptr = <uint8_t *> PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_encrypt_native_endian(<uint32_t *> self._key, <uint32_t *> &sumtable[0],
@@ -157,8 +147,6 @@ cdef class TEA:
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t> src_len)
             int64_t buffer_updated
             uint8_t *buffer_ptr
-        if <PyObject*>buffer == NULL:
-            raise MemoryError
         buffer_ptr = <uint8_t *> PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_decrypt_qq(<uint32_t *> self._key, <const uint8_t *> &text[0], src_len,
@@ -189,8 +177,6 @@ cdef class TEA:
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t> src_len)
             int64_t buffer_updated
             uint8_t* buffer_ptr
-        if <PyObject*>buffer == NULL:
-            raise MemoryError
         buffer_ptr = <uint8_t*>PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_decrypt(<uint32_t *> self._key, <uint32_t *> &sumtable[0],<const uint8_t *> &text[0], src_len, buffer_ptr, src_len)
@@ -220,9 +206,7 @@ cdef class TEA:
             int64_t src_len = <int64_t> text.shape[0]
             bytes buffer = PyBytes_FromStringAndSize(NULL, <Py_ssize_t> src_len)
             int64_t buffer_updated
-            uint8_t *buffer_ptr 
-        if <PyObject *> buffer == NULL:
-            raise MemoryError
+            uint8_t *buffer_ptr
         buffer_ptr = <uint8_t *> PyBytes_AS_STRING(buffer)
         with nogil:
             buffer_updated = tea_decrypt_native_endian(<uint32_t *> self._key, <uint32_t *> &sumtable[0],
